@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Career Guidance | క్రేజీ కెరీర్ గైడెన్స్ | क्रेज़ी करियर गाइडेंस</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #059669;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 8px;
+    }
+
+    #app-container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 94vh;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, var(--primary));
+      color: white;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    /* Multilingual Language Bar */
+    .lang-bar {
+      background: #0f172a;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+
+    .lang-label {
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding-left: 2px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-home:hover {
+      background: #e2e8f0;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.22s ease-in-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero & Level Cards */
+    .home-hero {
+      text-align: center;
+      margin: 6px 0 16px;
+    }
+
+    .home-hero h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .home-hero p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .category-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .level-card {
+      background: #ffffff;
+      border: 2px solid #edf2f7;
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .level-card:hover, .level-card:active {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+    }
+
+    .level-icon {
+      font-size: 2.1rem;
+      background: #eff6ff;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .level-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .level-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .quick-exam-link-box {
+      margin-top: 16px;
+      padding: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .quick-exam-link-box p {
+      font-size: 0.8rem;
+      color: #166534;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* Start Quiz Screen */
+    .start-quiz-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .start-badge {
+      display: inline-block;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .start-quiz-box h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #1e3a8a;
+    }
+
+    .start-quiz-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .quiz-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 22px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+
+    .quiz-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #334155;
+    }
+
+    /* Voice / Audio Bar */
+    .voice-read-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .voice-info {
+      font-size: 0.78rem;
+      color: #0369a1;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-voice-speak {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .btn-voice-speak.speaking {
+      background: #ef4444;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    /* Quiz Screen */
+    .progress-box {
+      margin-bottom: 14px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar-track {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--primary), #3b82f6);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-question-card h3 {
+      font-size: 1rem;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+
+    .quiz-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+      background: #dbeafe;
+    }
+
+    .option-circle {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #94a3b8;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Results Screen */
+    .results-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .results-header h2 {
+      font-size: 1.2rem;
+    }
+
+    .results-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .result-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .result-card.top-rank {
+      border-color: #3b82f6;
+      background: linear-gradient(180deg, #ffffff, #f0f7ff);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+
+    .rank-badge.gold {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .result-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .result-subtitle {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .match-bar-container {
+      margin: 8px 0 10px;
+    }
+
+    .match-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .match-bar-bg {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .match-bar-value {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: 10px;
+    }
+
+    .match-reasons {
+      font-size: 0.78rem;
+      color: #475569;
+      background: #f8fafc;
+      padding: 9px 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--primary);
+      line-height: 1.35;
+    }
+
+    .result-exam-highlight {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: #065f46;
+      margin-bottom: 10px;
+    }
+
+    .mini-roadmap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .mini-roadmap span {
+      white-space: nowrap;
+    }
+
+    .btn-view-details {
+      width: 100%;
+      padding: 10px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-view-details:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Entrance Exams Hub Screen */
+    .exam-filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .exam-filter-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .exam-filter-btn.active {
+      background: #1e3a8a;
+      color: white;
+      border-color: #1e3a8a;
+    }
+
+    .exam-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .exam-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .exam-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .exam-level-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .exam-desc {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .exam-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: #334155;
+    }
+
+    /* Course Details Screen */
+    .detail-header-block {
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .detail-header-block h2 {
+      font-size: 1.2rem;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .detail-header-block p {
+      font-size: 0.8rem;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+
+    .detail-section {
+      margin-bottom: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .detail-section h4 {
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #1e293b;
+    }
+
+    .detail-section p, .detail-section ul {
+      font-size: 0.81rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .detail-section ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .detail-section li {
+      margin-bottom: 4px;
+    }
+
+    .pro-tip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #92400e;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    footer {
+      background: #fffdf5;
+      border-top: 1px solid #fef3c7;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .disclaimer-box {
+      font-size: 0.74rem;
+      color: #b45309;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-container">
+    <header>
+      <h1 id="ui-app-title">🚀 Crazy Career Guidance</h1>
+      <p id="ui-app-subtitle">Find the best career stream after 10th, 12th & Diploma in India</p>
+    </header>
+
+    <!-- Language Selector: Telugu, English, Hindi, Tamil, Kannada, Malayalam -->
+    <nav class="lang-bar" aria-label="Language Selector">
+      <span class="lang-label">🌐 Lang:</span>
+      <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+      <button class="lang-btn" onclick="setLanguage('te')">తెలుగు</button>
+      <button class="lang-btn" onclick="setLanguage('hi')">हिंदी</button>
+      <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+      <button class="lang-btn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+      <button class="lang-btn" onclick="setLanguage('ml')">മലയാളം</button>
+    </nav>
+
+    <main>
+      <!-- ========================================================
+           SCREEN 1: HOME SCREEN (3 Class Menu)
+           ======================================================== -->
+      <section id="screen-home" class="screen active">
+        <div class="home-hero">
+          <h2 id="ui-home-heading">Select Your Current Education Level</h2>
+          <p id="ui-home-subheading">Choose your stage to take a 6-question career quiz with voice</p>
+        </div>
+
+        <div class="category-cards">
+          <!-- 10th Button -->
+          <div class="level-card" onclick="openStartQuizScreen('10th')">
+            <div class="level-icon">🎒</div>
+            <div class="level-info">
+              <h3 id="ui-level10-title">After 10th Class</h3>
+              <p id="ui-level10-desc">Intermediate (MPC, BiPC, MEC, CEC, HEC), Polytechnic Diploma, or ITI trades.</p>
+            </div>
+          </div>
+
+          <!-- 12th Button -->
+          <div class="level-card" onclick="openStartQuizScreen('12th')">
+            <div class="level-icon">🎓</div>
+            <div class="level-info">
+              <h3 id="ui-level12-title">After Intermediate (12th)</h3>
+              <p id="ui-level12-desc">Engineering, Medicine, B.Sc, B.Com, Law, CA/CS, Design, Defence & Govt Exams.</p>
+            </div>
+          </div>
+
+          <!-- Diploma Button -->
+          <div class="level-card" onclick="openStartQuizScreen('diploma')">
+            <div class="level-icon">⚙️</div>
+            <div class="level-info">
+              <h3 id="ui-leveldip-title">After Diploma (Polytechnic)</h3>
+              <p id="ui-leveldip-desc">B.Tech Lateral Entry (ECET), Junior Engineer jobs, Skill Certifications & Business.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Entrance Exam Directory Button -->
+        <div class="quick-exam-link-box">
+          <p id="ui-explore-exams-prompt">Want to explore all entrance exams directly?</p>
+          <button class="btn-full btn-secondary" onclick="openExamsHub()" id="ui-btn-all-exams" style="margin-bottom: 0;">
+            📝 View All Entrance Exams in India
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 2: QUIZ START / INTRO SCREEN
+           ======================================================== -->
+      <section id="screen-start-quiz" class="screen">
+        <div class="top-actions">
+          <button class="btn-home" onclick="goToScreen('screen-home')"><span class="ui-back-home">🏠 Back to Home</span></button>
+        </div>
+
+        <div class="start-quiz-box">
+          <span class="start-badge" id="start-screen-icon">🎯</span>
+          <h2 id="start-screen-title">Career Interest Quiz</h2>
+          <p id="start-screen-desc">Answer 6 quick questions. We will analyze your strengths and suggest your top 3 matching courses and entrance exams!</p>
+
+          <div class="quiz-features">
+            <div class="quiz-feature-item">
+              <span>⏱️</span>
+              <span id="ui-feat-quick"><strong>6 Quick Questions:</strong> Takes only 2 minutes</span>
+            </div>
+            <div class="quiz-feature-item">
+              <span>🔊</span>
+              <span id="ui-feat-voice"><strong>Voice Audio:</strong> Hear questions spoken in your language</span>
+            </div>
+            <div class="quiz-feature-item">
+              <span>📝</span>
+              <span id="ui-feat-exams"><strong>Entrance Exam List:</strong> Discover exams to write after the quiz</span>
+            </div>
+          </div>
+
+          <button class="btn-full btn-primary" onclick="beginQuizNow()" id="ui-btn-begin-quiz" style="font-size: 1rem; padding: 14px;">
+            🚀 Start Quiz Now
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 3: QUIZ SCREEN (6 Questions with Voice Read)
+           ======================================================== -->
+      <section id="screen-quiz" class="screen">
+        <div class="top-actions">
+          <button class="btn-home" onclick="confirmGoHome()"><span class="ui-back-home">🏠 Back to Home</span></button>
+          <span id="quiz-level-indicator" style="font-size: 0.74rem; font-weight: 700; color: #64748b;">Level</span>
+        </div>
+
+        <!-- Voice Read Bar -->
+        <div class="voice-read-bar">
+          <div class="voice-info">
+            <span>🗣️</span>
+            <span id="ui-voice-label">Listen in your language:</span>
+          </div>
+          <button class="btn-voice-speak" id="btn-voice-toggle" onclick="toggleVoiceQuestion()">
+            <span id="voice-icon">🔊</span>
+            <span id="ui-voice-btn-text">Read Aloud</span>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-box">
+          <div class="progress-labels">
+            <span id="progress-question-count">Question 1 of 6</span>
+            <span id="progress-percentage">16% Completed</span>
+          </div>
+          <div class="progress-bar-track">
+            <div id="progress-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Question Title -->
+        <div class="quiz-question-card">
+          <span id="quiz-question-tag" class="quiz-tag">Interest</span>
+          <h3 id="quiz-question-text">Loading question...</h3>
+        </div>
+
+        <!-- Options Container -->
+        <div id="quiz-options-container" class="options-list"></div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 4: RESULTS SCREEN (Top 3 Courses + Entrance Exams)
+           ======================================================== -->
+      <section id="screen-results" class="screen">
+        <div class="top-actions">
+          <button class="btn-home" onclick="goToScreen('screen-home')"><span class="ui-back-home">🏠 Back to Home</span></button>
+        </div>
+
+        <div class="results-header">
+          <h2 id="ui-results-title">🎯 Your Top 3 Recommendations</h2>
+          <p id="ui-results-subtitle">Based on your answers, here are your best matching courses and entrance exams to write:</p>
+        </div>
+
+        <!-- Results Cards -->
+        <div id="results-cards-container" class="result-cards"></div>
+
+        <button class="btn-full btn-primary" onclick="openExamsHub()" id="ui-btn-see-all-exams">
+          📝 Check All Entrance Exams Schedule & Eligibility
+        </button>
+        <button class="btn-full btn-secondary" onclick="retakeCurrentQuiz()" id="ui-retake-btn">
+          🔄 Retake This Quiz
+        </button>
+        <button class="btn-full btn-secondary" onclick="goToScreen('screen-home')" id="ui-change-level-btn">
+          Change Education Level
+        </button>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 5: ENTRANCE EXAM HUB SCREEN
+           ======================================================== -->
+      <section id="screen-exams-hub" class="screen">
+        <div class="top-actions">
+          <button class="btn-home" onclick="goBackFromExams()"><span id="ui-back-from-exams">⬅️ Back</span></button>
+          <button class="btn-home" onclick="goToScreen('screen-home')"><span class="ui-home-short">🏠 Home</span></button>
+        </div>
+
+        <div class="results-header">
+          <h2 id="ui-exams-hub-title">📝 Entrance Exams Directory</h2>
+          <p id="ui-exams-hub-subtitle">Key entrance exams in India you can write for admission:</p>
+        </div>
+
+        <!-- Filter tabs for 10th, 12th, Diploma -->
+        <div class="exam-filter-bar">
+          <button class="exam-filter-btn active" onclick="filterExams('all')" id="filter-btn-all">All Levels</button>
+          <button class="exam-filter-btn" onclick="filterExams('10th')" id="filter-btn-10th">After 10th</button>
+          <button class="exam-filter-btn" onclick="filterExams('12th')" id="filter-btn-12th">After 12th</button>
+          <button class="exam-filter-btn" onclick="filterExams('diploma')" id="filter-btn-dip">After Diploma</button>
+        </div>
+
+        <div id="exams-list-container"></div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 6: COURSE DETAILS SCREEN
+           ======================================================== -->
+      <section id="screen-course-details" class="screen">
+        <div class="top-actions">
+          <button class="btn-home" onclick="goToScreen('screen-results')"><span id="ui-back-results">⬅️ Back to Results</span></button>
+          <button class="btn-home" onclick="goToScreen('screen-home')"><span class="ui-home-short">🏠 Home</span></button>
+        </div>
+
+        <div class="detail-header-block">
+          <h2 id="detail-course-title">Course Title</h2>
+          <p id="detail-course-subtitle">Level / Stream</p>
+        </div>
+
+        <div class="detail-section">
+          <h4 id="ui-sec-what">📖 What is this Course?</h4>
+          <p id="detail-course-desc">Course overview.</p>
+        </div>
+
+        <div class="detail-section">
+          <h4 id="ui-sec-duration">⏳ Duration & Eligibility</h4>
+          <p id="detail-course-duration">Duration information.</p>
+        </div>
+
+        <div class="detail-section">
+          <h4 id="ui-sec-exams">📝 Entrance Exams to Write</h4>
+          <p id="detail-course-exams">Key entrance tests.</p>
+        </div>
+
+        <div class="detail-section">
+          <h4 id="ui-sec-jobs">💼 Career Options & Jobs</h4>
+          <ul id="detail-course-jobs"></ul>
+        </div>
+
+        <div class="detail-section">
+          <h4 id="ui-sec-steps">🗺️ Next Immediate Steps</h4>
+          <ul id="detail-course-next-steps"></ul>
+        </div>
+
+        <div class="pro-tip" id="detail-course-protip">
+          💡 <strong id="ui-sec-tip">Student Tip:</strong> Guidance advice.
+        </div>
+
+        <button class="btn-full btn-primary" onclick="goToScreen('screen-results')" id="ui-btn-back-matches">
+          Back to My Top 3 Matches
+        </button>
+      </section>
+    </main>
+
+    <!-- Global Advisory Disclaimer -->
+    <footer>
+      <div class="disclaimer-box" id="ui-disclaimer">
+        ⚠️ <strong>Note:</strong> This is guidance only. Please also talk to your teachers and parents.
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript and Data Engine -->
+  <script>
+    /* ==========================================================
+       1. UI TRANSLATIONS DICTIONARY (6 Languages)
+       ========================================================== */
+    const UI_TRANSLATIONS = {
+      en: {
+        appTitle: "🚀 Crazy Career Guidance",
+        appSubtitle: "Find the best career stream & entrance exams after 10th, 12th & Diploma",
+        homeHeading: "Select Your Current Education Level",
+        homeSubheading: "Choose your stage to take a 6-question career quiz with voice",
+        level10Title: "After 10th Class",
+        level10Desc: "Intermediate (MPC, BiPC, MEC, CEC, HEC), Polytechnic Diploma, or ITI trades.",
+        level12Title: "After Intermediate (12th)",
+        level12Desc: "Engineering, Medicine, B.Sc, B.Com, Law, CA/CS, Design, Defence & Govt Exams.",
+        levelDipTitle: "After Diploma (Polytechnic)",
+        levelDipDesc: "B.Tech Lateral Entry (ECET), Junior Engineer jobs, Skill Certifications & Business.",
+        explorePrompt: "Want to explore all entrance exams directly?",
+        btnAllExams: "📝 View All Entrance Exams in India",
+        backHome: "🏠 Back to Home",
+        homeShort: "🏠 Home",
+        startQuizBadge: "Career Interest Quiz",
+        startQuizDesc: "Answer 6 quick questions. We will analyze your strengths and suggest your top 3 matching courses and entrance exams!",
+        featQuick: "<strong>6 Quick Questions:</strong> Takes only 2 minutes",
+        featVoice: "<strong>Voice Audio:</strong> Hear questions spoken in your language",
+        featExams: "<strong>Entrance Exam List:</strong> Discover exams to write after the quiz",
+        btnStartQuiz: "🚀 Start Quiz Now",
+        voiceLabel: "Listen in your language:",
+        readAloud: "Read Aloud",
+        stopAudio: "Stop Audio",
+        question: "Question",
+        of: "of",
+        completed: "Completed",
+        levelTag10: "Level: After 10th Class",
+        levelTag12: "Level: After Intermediate (12th)",
+        levelTagDip: "Level: After Diploma",
+        resultsTitle: "🎯 Your Top 3 Recommendations",
+        resultsSubtitle: "Based on your answers, here are your best matching courses and entrance exams to write:",
+        rankBest: "🥇 Best Match",
+        rankStrong: "🥈 Strong Match",
+        rankAlternative: "🥉 Great Alternative",
+        matchRating: "Match Rating",
+        whyMatches: "🎯 <strong>Why this matches:</strong> Your responses show strong alignment with this career stream and your personal strengths.",
+        roadmap: "🗺️ Roadmap:",
+        viewDetails: "View Full Course Details & Next Steps ➔",
+        checkAllExams: "📝 Check All Entrance Exams Schedule & Eligibility",
+        retakeQuiz: "🔄 Retake This Quiz",
+        changeLevel: "Change Education Level",
+        backResults: "⬅️ Back to Results",
+        backMatches: "Back to My Top 3 Matches",
+        secWhat: "📖 What is this Course?",
+        secDuration: "⏳ Duration & Eligibility",
+        secExams: "📝 Entrance Exams to Write",
+        secJobs: "💼 Career Options & Jobs",
+        secSteps: "🗺️ Next Immediate Steps",
+        secTip: "Student Tip:",
+        examsHubTitle: "📝 Entrance Exams Directory",
+        examsHubSubtitle: "Key entrance exams in India you can write for admission:",
+        filterAll: "All Levels",
+        filter10th: "After 10th",
+        filter12th: "After 12th",
+        filterDip: "After Diploma",
+        backFromExams: "⬅️ Back",
+        disclaimer: "⚠️ <strong>Note:</strong> This is guidance only. Please also talk to your teachers and parents.",
+        confirmHome: "Are you sure you want to go back to Home? Current quiz progress will be reset."
+      },
+      te: {
+        appTitle: "🚀 క్రేజీ కెరీర్ గైడెన్స్ (Crazy Career Guidance)",
+        appSubtitle: "10వ, ఇంటర్ మరియు డిప్లొమా తర్వాత ఉత్తమ కోర్సులు & ఎంట్రన్స్ ఎగ్జామ్స్",
+        homeHeading: "మీ ప్రస్తుత విద్యార్హత స్థాయిని ఎంచుకోండి",
+        homeSubheading: "వాయిస్ సదుపాయంతో 6 ప్రశ్నల క్విజ్ రాయడానికి స్థాయిని ఎంచుకోండి",
+        level10Title: "10వ తరగతి తర్వాత",
+        level10Desc: "ఇంటర్మీడియట్ (MPC, BiPC, MEC, CEC, HEC), పాలిటెక్నిక్ డిప్లొమా, లేదా ITI ట్రేడ్లు.",
+        level12Title: "ఇంటర్మీడియట్ (12వ) తర్వాత",
+        level12Desc: "ఇంజనీరింగ్, మెడిసిన్, B.Sc, B.Com, లా, CA/CS, డిజైన్, రక్షణ & ప్రభుత్వ ఉద్యోగాలు.",
+        levelDipTitle: "డిప్లొమా (పాలిటెక్నిక్) తర్వాత",
+        levelDipDesc: "B.Tech లేటరల్ ఎంట్రీ (ECET), జూనియర్ ఇంజనీర్ ఉద్యోగాలు, నైపుణ్య కోర్సులు.",
+        explorePrompt: "అన్ని ప్రవేశ పరీక్షలను నేరుగా చూడాలనుకుంటున్నారా?",
+        btnAllExams: "📝 భారతదేశంలోని అన్ని ప్రవేశ పరీక్షల జాబితా",
+        backHome: "🏠 హోమ్ కి వెళ్ళు",
+        homeShort: "🏠 హోమ్",
+        startQuizBadge: "కెరీర్ ఆసక్తి క్విజ్",
+        startQuizDesc: "6 సులభమైన ప్రశ్నలకు సమాధానం ఇవ్వండి. మీ సామర్థ్యాన్ని బట్టి టాప్ 3 కోర్సులు మరియు రాయాల్సిన ప్రవేశ పరీక్షలను సూచిస్తాము!",
+        featQuick: "<strong>6 శీఘ్ర ప్రశ్నలు:</strong> కేవలం 2 నిమిషాల్లో పూర్తవుతుంది",
+        featVoice: "<strong>వాయిస్ సదుపాయం:</strong> ప్రశ్నలను తెలుగులో వినవచ్చు",
+        featExams: "<strong>ప్రవేశ పరీక్షల జాబితా:</strong> క్విజ్ తర్వాత రాయాల్సిన పరీక్షలు తెలుసుకోండి",
+        btnStartQuiz: "🚀 క్విజ్ ప్రారంభించండి",
+        voiceLabel: "మీ భాషలో వినండి:",
+        readAloud: "చదివి వినిపించు",
+        stopAudio: "ఆపివేయి",
+        question: "ప్రశ్న",
+        of: "/",
+        completed: "పూర్తయింది",
+        levelTag10: "స్థాయి: 10వ తరగతి తర్వాత",
+        levelTag12: "స్థాయి: ఇంటర్ (12వ) తర్వాత",
+        levelTagDip: "స్థాయి: డిప్లొమా తర్వాత",
+        resultsTitle: "🎯 మీ కోసం టాప్ 3 సిఫార్సులు",
+        resultsSubtitle: "మీ సమాధానాల ఆధారంగా సరిపోయే కోర్సులు మరియు రాయాల్సిన ప్రవేశ పరీక్షలు:",
+        rankBest: "🥇 ఉత్తమ ఎంపిక",
+        rankStrong: "🥈 బలమైన ఎంపిక",
+        rankAlternative: "🥉 మంచి ప్రత్యామ్నాయం",
+        matchRating: "సరిపోలిక రేటింగ్",
+        whyMatches: "🎯 <strong>ఇది ఎందుకు సరిపోతుంది:</strong> మీ సమాధానాలు ఈ రంగంలో మీ ప్రతిభ మరియు ఆసక్తిని తెలియజేస్తున్నాయి.",
+        roadmap: "🗺️ మార్గదర్శకం:",
+        viewDetails: "పూర్తి కోర్సు వివరాలు & తదుపరి దశలు చూడండి ➔",
+        checkAllExams: "📝 అన్ని ప్రవేశ పరీక్షల సమాచారం చూడండి",
+        retakeQuiz: "🔄 ఈ క్విజ్ మళ్లీ రాయండి",
+        changeLevel: "విద్యార్హత స్థాయిని మార్చండి",
+        backResults: "⬅️ ఫలితాలకు తిరిగి వెళ్ళు",
+        backMatches: "నా టాప్ 3 ఎంపికలకు తిరిగి వెళ్ళు",
+        secWhat: "📖 ఈ కోర్సు అంటే ఏమిటి?",
+        secDuration: "⏳ కాలపరిమితి & అర్హత",
+        secExams: "📝 మీరు రాయాల్సిన ప్రవేశ పరీక్షలు",
+        secJobs: "💼 ఉద్యోగావకాశాలు & కెరీర్",
+        secSteps: "🗺️ తక్షణమే చేయాల్సిన పనులు",
+        secTip: "విద్యార్థులకు సూచన:",
+        examsHubTitle: "📝 ప్రవేశ పరీక్షల డైరెక్టరీ",
+        examsHubSubtitle: "భారతదేశంలో ఉన్నత విద్య కోసం ప్రముఖ ప్రవేశ పరీక్షలు:",
+        filterAll: "అన్ని పరీక్షలు",
+        filter10th: "10వ తర్వాత",
+        filter12th: "12వ తర్వాత",
+        filterDip: "డిప్లొమా తర్వాత",
+        backFromExams: "⬅️ వెనుకకు",
+        disclaimer: "⚠️ <strong>గమనిక:</strong> ఇది మార్గదర్శకత్వం మాత్రమే. దయచేసి మీ ఉపాధ్యాయులు మరియు తల్లిదండ్రులతో కూడా మాట్లాడండి.",
+        confirmHome: "మీరు ఖచ్చితంగా హోమ్‌కి వెళ్లాలనుకుంటున్నారా? ప్రస్తుత క్విజ్ పురోగతి రీసెట్ చేయబడుతుంది."
+      },
+      hi: {
+        appTitle: "🚀 क्रेज़ी करियर गाइडेंस (Crazy Career Guidance)",
+        appSubtitle: "10वीं, 12वीं और डिप्लोमा के बाद सर्वश्रेष्ठ करियर और प्रवेश परीक्षाएं चुनें",
+        homeHeading: "अपनी वर्तमान शिक्षा का स्तर चुनें",
+        homeSubheading: "वॉयस सुविधा के साथ 6 प्रश्नों की करियर क्विज़ देने के लिए स्तर चुनें",
+        level10Title: "10वीं कक्षा के बाद",
+        level10Desc: "इंटरमीडिएट (MPC, BiPC, MEC, CEC, HEC), पॉलिटेक्निक डिप्लोमा या ITI ट्रेड्स।",
+        level12Title: "12वीं (इंटरमीडिएट) के बाद",
+        level12Desc: "इंजीनियरिंग, मेडिकल, B.Sc, B.Com, लॉ, CA/CS, डिजाइन, रक्षा सेवाएं व सरकारी परीक्षाएं।",
+        levelDipTitle: "डिप्लोमा (पॉलिटेक्निक) के बाद",
+        levelDipDesc: "B.Tech लेटरल एंट्री (ECET), जूनियर इंजीनियर नौकरियां, स्किल सर्टिफिकेशन व स्वरोजगार।",
+        explorePrompt: "क्या आप सीधे सभी प्रवेश परीक्षाएं देखना चाहते हैं?",
+        btnAllExams: "📝 भारत की सभी प्रमुख प्रवेश परीक्षाएं देखें",
+        backHome: "🏠 मुख्य पृष्ठ",
+        homeShort: "🏠 होम",
+        startQuizBadge: "करियर रुचि क्विज़",
+        startQuizDesc: "6 आसान प्रश्नों के उत्तर दें। हम आपकी क्षमताओं का विश्लेषण कर शीर्ष 3 कोर्स और प्रवेश परीक्षाएं सुझाएंगे!",
+        featQuick: "<strong>6 त्वरित प्रश्न:</strong> केवल 2 मिनट का समय",
+        featVoice: "<strong>वॉयस ऑडियो:</strong> अपनी भाषा में प्रश्न सुनें",
+        featExams: "<strong>प्रवेश परीक्षा सूची:</strong> क्विज़ के बाद जरूरी परीक्षाएं जानें",
+        btnStartQuiz: "🚀 क्विज़ अभी शुरू करें",
+        voiceLabel: "अपनी भाषा में सुनें:",
+        readAloud: "बोलकर सुनाएं",
+        stopAudio: "रोकें",
+        question: "प्रश्न",
+        of: "/",
+        completed: "पूर्ण हुआ",
+        levelTag10: "स्तर: 10वीं के बाद",
+        levelTag12: "स्तर: 12वीं के बाद",
+        levelTagDip: "स्तर: डिप्लोमा के बाद",
+        resultsTitle: "🎯 आपके लिए शीर्ष 3 सुझाव",
+        resultsSubtitle: "आपके उत्तरों के आधार पर सबसे उपयुक्त कोर्स और प्रवेश परीक्षाएं:",
+        rankBest: "🥇 सर्वश्रेष्ठ विकल्प",
+        rankStrong: "🥈 उत्तम विकल्प",
+        rankAlternative: "🥉 अच्छा विकल्प",
+        matchRating: "सटीकता दर",
+        whyMatches: "🎯 <strong>यह क्यों उपयुक्त है:</strong> आपके उत्तर इस करियर क्षेत्र के लिए मजबूत रुचि और क्षमता दर्शाते हैं।",
+        roadmap: "🗺️ रोडमैप:",
+        viewDetails: "कोर्स का पूरा विवरण और अगले कदम देखें ➔",
+        checkAllExams: "📝 सभी प्रवेश परीक्षाओं का विवरण देखें",
+        retakeQuiz: "🔄 इस क्विज़ को फिर से दें",
+        changeLevel: "शिक्षा का स्तर बदलें",
+        backResults: "⬅️ परिणामों पर वापस जाएं",
+        backMatches: "मेरे शीर्ष 3 सुझावों पर वापस जाएं",
+        secWhat: "📖 यह कोर्स क्या है?",
+        secDuration: "⏳ अवधि और पात्रता",
+        secExams: "📝 आपके लिए आवश्यक प्रवेश परीक्षाएं",
+        secJobs: "💼 करियर विकल्प और नौकरियां",
+        secSteps: "🗺️ आगे क्या कदम उठाएं?",
+        secTip: "छात्रों के लिए सलाह:",
+        examsHubTitle: "📝 प्रवेश परीक्षा डायरेक्टरी",
+        examsHubSubtitle: "भारत में उच्च शिक्षा प्रवेश के लिए प्रमुख परीक्षाएं:",
+        filterAll: "सभी परीक्षाएं",
+        filter10th: "10वीं के बाद",
+        filter12th: "12वीं के बाद",
+        filterDip: "डिप्लोमा के बाद",
+        backFromExams: "⬅️ वापस",
+        disclaimer: "⚠️ <strong>ध्यान दें:</strong> यह केवल मार्गदर्शन के लिए है। कृपया अपने शिक्षकों और अभिभावकों से भी सलाह लें।",
+        confirmHome: "क्या आप वाकई होम पेज पर जाना चाहते हैं? वर्तमान क्विज़ प्रगति रीसेट हो जाएगी।"
+      },
+      ta: {
+        appTitle: "🚀 கிரேஸி கேரியர் கைடன்ஸ் (Crazy Career Guidance)",
+        appSubtitle: "10வது, 12வது மற்றும் டிப்ளமோவிற்குப் பிறகு சிறந்த படிப்புகள் மற்றும் தேர்வுகள்",
+        homeHeading: "உங்கள் தற்போதைய கல்வி நிலையைத் தேர்ந்தெடுக்கவும்",
+        homeSubheading: "குரல் வழிகாட்டுதலுடன் 6 கேள்விகள் கொண்ட வினாடி வினாவைத் தேர்ந்தெடுக்கவும்",
+        level10Title: "10ஆம் வகுப்புக்குப் பிறகு",
+        level10Desc: "மேல்நிலைப் பள்ளி (MPC, BiPC, MEC, CEC, HEC), பாலிடெக்னிக் டிப்ளமோ அல்லது ITI.",
+        level12Title: "12ஆம் வகுப்புக்குப் பிறகு",
+        level12Desc: "பொறியியல், மருத்துவம், B.Sc, B.Com, சட்டம், CA/CS, டிசைனிங், பாதுகாப்பு & அரசு தேர்வுகள்.",
+        levelDipTitle: "டிப்ளமோவிற்குப் பிறகு",
+        levelDipDesc: "B.Tech நேரடி 2ஆம் ஆண்டு சேர்க்கை, ஜூனியர் இன்ஜினியர் பணிகள், திறன் படிப்புகள்.",
+        explorePrompt: "அனைத்து நுழைவுத் தேர்வுகளையும் நேரடியாகப் பார்க்க விரும்புகிறீர்களா?",
+        btnAllExams: "📝 இந்தியாவின் அனைத்து நுழைவுத் தேர்வுகளையும் காண்க",
+        backHome: "🏠 முகப்புக்குச் செல்",
+        homeShort: "🏠 முகப்பு",
+        startQuizBadge: "தொழில் விருப்ப வினாடி வினா",
+        startQuizDesc: "6 எளிய கேள்விகளுக்கு பதிலளிக்கவும். உங்கள் ஆர்வத்தின் அடிப்படையில் சிறந்த 3 படிப்புகளையும் தேர்வுகளையும் பரிந்துரைப்போம்!",
+        featQuick: "<strong>6 எளிய கேள்விகள்:</strong> 2 நிமிடங்களில் முடிக்கலாம்",
+        featVoice: "<strong>குரல் வசதி:</strong> கேள்விகளை தமிழில் கேட்கலாம்",
+        featExams: "<strong>நுழைவுத் தேர்வுகள்:</strong> எழுத வேண்டிய தேர்வுகள் பற்றிய விவரங்கள்",
+        btnStartQuiz: "🚀 வினாடி வினாவைத் தொடங்குக",
+        voiceLabel: "உங்கள் மொழியில் கேட்கவும்:",
+        readAloud: "வாசித்து கேட்க",
+        stopAudio: "நிறுத்து",
+        question: "கேள்வி",
+        of: "/",
+        completed: "முடிந்தது",
+        levelTag10: "நிலை: 10ஆம் வகுப்புக்குப் பிறகு",
+        levelTag12: "நிலை: 12ஆம் வகுப்புக்குப் பிறகு",
+        levelTagDip: "நிலை: டிப்ளமோவிற்குப் பிறகு",
+        resultsTitle: "🎯 உங்களுக்கான சிறந்த 3 படிப்புகள்",
+        resultsSubtitle: "உங்கள் பதில்களின் அடிப்படையில் மிகவும் பொருத்தமான படிப்புகள் மற்றும் தேர்வுகள்:",
+        rankBest: "🥇 சிறந்த பொருத்தம்",
+        rankStrong: "🥈 வலுவான பொருத்தம்",
+        rankAlternative: "🥉 நல்ல மாற்று வழி",
+        matchRating: "பொருத்த மதிப்பீடு",
+        whyMatches: "🎯 <strong>இது ஏன் பொருந்துகிறது:</strong> உங்கள் பதில்கள் இந்த துறைக்கு அதிக ஆர்வத்தைக் காட்டுகின்றன.",
+        roadmap: "🗺️ வழிகாட்டி:",
+        viewDetails: "முழு விவரங்கள் மற்றும் அடுத்த படிகளைக் காண்க ➔",
+        checkAllExams: "📝 அனைத்து நுழைவுத் தேர்வுகளையும் பார்க்க",
+        retakeQuiz: "🔄 வினாடி வினாவை மீண்டும் எழுதுக",
+        changeLevel: "கல்வி நிலையை மாற்றுக",
+        backResults: "⬅️ முடிவுகளுக்குத் திரும்பு",
+        backMatches: "எனது சிறந்த 3 முடிவுகளுக்குத் திரும்பு",
+        secWhat: "📖 இந்தப் படிப்பு எதைப் பற்றியது?",
+        secDuration: "⏳ கால அளவு & தகுதி",
+        secExams: "📝 நீங்கள் எழுத வேண்டிய நுழைவுத் தேர்வுகள்",
+        secJobs: "💼 வேலைவாய்ப்புகள் மற்றும் பணிகள்",
+        secSteps: "🗺️ நீங்கள் எடுக்க வேண்டிய அடுத்த படிகள்",
+        secTip: "மாணவர்களுக்கான குறிப்பு:",
+        examsHubTitle: "📝 நுழைவுத் தேர்வுகள் அடைவு",
+        examsHubSubtitle: "இந்தியாவில் உயர்கல்வி சேர்க்கைக்கான முக்கிய நுழைவுத் தேர்வுகள்:",
+        filterAll: "அனைத்து தேர்வுகள்",
+        filter10th: "10வது பின்",
+        filter12th: "12வது பின்",
+        filterDip: "டிப்ளமோ பின்",
+        backFromExams: "⬅️ பின்செல்",
+        disclaimer: "⚠️ <strong>குறிப்பு:</strong> இது வழிகாட்டுதல் மட்டுமே. உங்கள் ஆசிரியர்கள் மற்றும் பெற்றோரிடம் கலந்துரையாடுங்கள்.",
+        confirmHome: "முகப்புக்குச் செல்ல விரும்புகிறீர்களா? வினாடி வினா முன்னேற்றம் மீட்டமைக்கப்படும்."
+      },
+      kn: {
+        appTitle: "🚀 ಕ್ರೇಜಿ ಕೆರಿಯರ್ ಗೈಡೆನ್ಸ್ (Crazy Career Guidance)",
+        appSubtitle: "10ನೇ, 12ನೇ ಮತ್ತು ಡಿಪ್ಲೊಮಾ ನಂತರ ಉತ್ತಮ ಕೋರ್ಸ್ & ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು",
+        homeHeading: "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಶಿಕ್ಷಣ ಮಟ್ಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        homeSubheading: "ಧ್ವನಿ ಸೌಲಭ್ಯದೊಂದಿಗೆ 6 ಪ್ರಶ್ನೆಗಳ ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಲು ಮಟ್ಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        level10Title: "10ನೇ ತರಗತಿಯ ನಂತರ",
+        level10Desc: "ಪಿಯುಸಿ (MPC, BiPC, MEC, CEC, HEC), ಪಾಲಿಟೆಕ್ನಿಕ್ ಡಿಪ್ಲೊಮಾ, ಅಥವಾ ITI.",
+        level12Title: "12ನೇ (ಪಿಯುಸಿ) ನಂತರ",
+        level12Desc: "ಇಂಜಿನಿಯರಿಂಗ್, ವೈದ್ಯಕೀಯ, B.Sc, B.Com, ಕಾನೂನು, CA/CS, ವಿನ್ಯಾಸ, ರಕ್ಷಣೆ ಮತ್ತು ಸರ್ಕಾರಿ ಪರೀಕ್ಷೆಗಳು.",
+        levelDipTitle: "ಡಿಪ್ಲೊಮಾ ನಂತರ",
+        levelDipDesc: "B.Tech ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ, ಜೂನಿಯರ್ ಇಂಜಿನಿಯರ್ ಉದ್ಯೋಗ, ಕೌಶಲ್ಯ ತರಬೇತಿ ಮತ್ತು ಸ್ವಯಂ ಉದ್ಯೋಗ.",
+        explorePrompt: "ಎಲ್ಲಾ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳನ್ನು ನೇರವಾಗಿ ನೋಡಲು ಬಯಸುವಿರಾ?",
+        btnAllExams: "📝 ಭಾರತದ ಎಲ್ಲಾ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳ ಪಟ್ಟಿ",
+        backHome: "🏠 ಮುಖಪುಟಕ್ಕೆ",
+        homeShort: "🏠 ಮುಖಪುಟ",
+        startQuizBadge: "ವೃತ್ತಿ ಆಸಕ್ತಿ ರಸಪ್ರಶ್ನೆ",
+        startQuizDesc: "6 ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ನಿಮ್ಮ ಸಾಮರ್ಥ್ಯದ ಆಧಾರದ ಮೇಲೆ ಟಾಪ್ 3 ಕೋರ್ಸ್‌ಗಳು ಮತ್ತು ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡುತ್ತೇವೆ!",
+        featQuick: "<strong>6 ಸರಳ ಪ್ರಶ್ನೆಗಳು:</strong> ಕೇವಲ 2 ನಿಮಿಷಗಳ ಸಮಯ",
+        featVoice: "<strong>ಧ್ವನಿ ಸೌಲಭ್ಯ:</strong> ಪ್ರಶ್ನೆಗಳನ್ನು ಕನ್ನಡದಲ್ಲಿ ಆಲಿಸಿ",
+        featExams: "<strong>ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು:</strong> ಪರೀಕ್ಷೆಗಳ ಸಂಪೂರ್ಣ ಮಾಹಿತಿ",
+        btnStartQuiz: "🚀 ರಸಪ್ರಶ್ನೆ ಪ್ರಾರಂಭಿಸಿ",
+        voiceLabel: "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಆಲಿಸಿ:",
+        readAloud: "ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ",
+        stopAudio: "ನಿಲ್ಲಿಸಿ",
+        question: "ಪ್ರಶ್ನೆ",
+        of: "/",
+        completed: "ಪೂರ್ಣಗೊಂಡಿದೆ",
+        levelTag10: "ಮಟ್ಟ: 10ನೇ ತರಗತಿಯ ನಂತರ",
+        levelTag12: "ಮಟ್ಟ: 12ನೇ ನಂತರ",
+        levelTagDip: "ಮಟ್ಟ: ಡಿಪ್ಲೊಮಾ ನಂತರ",
+        resultsTitle: "🎯 ನಿಮಗಾಗಿ ಟಾಪ್ 3 ಶಿಫಾರಸುಗಳು",
+        resultsSubtitle: "ನಿಮ್ಮ ಉತ್ತರಗಳ ಆಧಾರದ ಮೇಲೆ ಸೂಕ್ತವಾದ ಕೋರ್ಸ್‌ಗಳು ಮತ್ತು ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು:",
+        rankBest: "🥇 ಅತ್ಯುತ್ತಮ ಹೊಂದಾಣಿಕೆ",
+        rankStrong: "🥈 ಉತ್ತಮ ಹೊಂದಾಣಿಕೆ",
+        rankAlternative: "🥉 ಉತ್ತಮ ಪರ್ಯಾಯ",
+        matchRating: "ಹೊಂದಾಣಿಕೆ ರೇಟಿಂಗ್",
+        whyMatches: "🎯 <strong>ಇದು ಏಕೆ ಸೂಕ್ತವಾಗಿದೆ:</strong> ನಿಮ್ಮ ಉತ್ತರಗಳು ಈ ಕ್ಷೇತ್ರಕ್ಕೆ ಉತ್ತಮ ಹೊಂದಾಣಿಕೆಯನ್ನು ತೋರಿಸುತ್ತವೆ.",
+        roadmap: "🗺️ ಮಾರ್ಗಸೂಚಿ:",
+        viewDetails: "ಸಂಪೂರ್ಣ ಕೋರ್ಸ್ ಮಾಹಿತಿ ಮತ್ತು ಮುಂದಿನ ಹಂತಗಳು ➔",
+        checkAllExams: "📝 ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳ ಮಾಹಿತಿ ನೋಡಿ",
+        retakeQuiz: "🔄 ರಸಪ್ರಶ್ನೆ ಮರುಪ್ರಾರಂಭಿಸಿ",
+        changeLevel: "ಶಿಕ್ಷಣ ಮಟ್ಟ ಬದಲಾಯಿಸಿ",
+        backResults: "⬅️ ಫಲಿತಾಂಶಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+        backMatches: "ಟಾಪ್ 3 ಹೊಂದಾಣಿಕೆಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+        secWhat: "📖 ಈ ಕೋರ್ಸ್ ಎಂದರೇನು?",
+        secDuration: "⏳ ಅವಧಿ ಮತ್ತು ಅರ್ಹತೆ",
+        secExams: "📝 ನೀವು ಬರೆಯಬೇಕಾದ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು",
+        secJobs: "💼 ಉದ್ಯೋಗಾವಕಾಶಗಳು",
+        secSteps: "🗺️ ಮುಂದಿನ ಹಂತಗಳು",
+        secTip: "ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಸಲಹೆ:",
+        examsHubTitle: "📝 ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳ ವಿವರ",
+        examsHubSubtitle: "ಭಾರತದಲ್ಲಿ ಪ್ರವೇಶ ಪಡೆಯಲು ಪ್ರಮುಖ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು:",
+        filterAll: "ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳು",
+        filter10th: "10ನೇ ನಂತರ",
+        filter12th: "12ನೇ ನಂತರ",
+        filterDip: "ಡಿಪ್ಲೊಮಾ ನಂತರ",
+        backFromExams: "⬅️ ಹಿಂದಕ್ಕೆ",
+        disclaimer: "⚠️ <strong>ಸೂಚನೆ:</strong> ಇದು ಕೇವಲ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಮಾತ್ರ. ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಮತ್ತು ಪೋಷಕರೊಂದಿಗೆ ಚರ್ಚಿಸಿ.",
+        confirmHome: "ನೀವು ಖಂಡಿತವಾಗಿ ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಲು ಬಯಸುವಿರಾ? ಪ್ರಸ್ತುತ ರಸಪ್ರಶ್ನೆ ಮರುಹೊಂದಿಸಲಾಗುವುದು."
+      },
+      ml: {
+        appTitle: "🚀 ക്രേസി കരിയർ ഗൈഡൻസ് (Crazy Career Guidance)",
+        appSubtitle: "പത്താം ക്ലാസ്സ്, പ്ലസ് ടു, ഡിപ്ലോമ എന്നിവയ്ക്ക് ശേഷം മികച്ച കോഴ്സുകളും എൻട്രൻസ് പരീക്ഷകളും",
+        homeHeading: "നിങ്ങളുടെ നിലവിലെ വിദ്യാഭ്യാസ നില തിരഞ്ഞെടുക്കുക",
+        homeSubheading: "വോയ്‌സ് സഹായത്തോടെ 6 ചോദ്യങ്ങൾ അടങ്ങിയ കരിയർ ക്വിസ് ആരംഭിക്കുക",
+        level10Title: "പത്താം ക്ലാസ്സിന് ശേഷം",
+        level10Desc: "പ്ലസ് വൺ/പ്ലസ് ടു (MPC, BiPC, Commerce, Humanities), പോളിടെക്നിക് ഡിപ്ലോമ, അല്ലെങ്കിൽ ഐടിഐ.",
+        level12Title: "പ്ലസ് ടു വിന് ശേഷം",
+        level12Desc: "എൻജിനീയറിങ്, മെഡിസിൻ, B.Sc, B.Com, നിയമം, സിഎ, ഡിസൈൻ, ഡിഫൻസ്, സർക്കാർ പരീക്ഷകൾ.",
+        levelDipTitle: "ഡിപ്ലോമയ്ക്ക് ശേഷം",
+        levelDipDesc: "B.Tech ലാറ്ററൽ എൻട്രി, ജൂനിയർ എൻജിനീയർ ജോലി, സ്കിൽ കോഴ്സുകൾ, സ്വയംതൊഴിൽ.",
+        explorePrompt: "എല്ലാ പ്രവേശന പരീക്ഷകളും നേരിട്ട് കാണണോ?",
+        btnAllExams: "📝 ഇന്ത്യയിലെ പ്രവേശന പരീക്ഷകളുടെ ലിസ്റ്റ്",
+        backHome: "🏠 ഹോമിലേക്ക്",
+        homeShort: "🏠 ഹോം",
+        startQuizBadge: "കരിയർ അഭിരുചി ക്വിസ്",
+        startQuizDesc: "6 ലളിതമായ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക. നിങ്ങളുടെ താല്പര്യങ്ങൾക്കനുസരിച്ച് മികച്ച 3 കോഴ്സുകളും പ്രവേശന പരീക്ഷകളും അറിയാം!",
+        featQuick: "<strong>6 ചോദ്യങ്ങൾ മാത്രം:</strong> 2 മിനിറ്റ് കൊണ്ട് പൂർത്തിയാക്കാം",
+        featVoice: "<strong>ശബ്ദ സഹായം:</strong> ചോദ്യങ്ങൾ മലയാളത്തിൽ കേൾക്കാം",
+        featExams: "<strong>പ്രവേശന പരീക്ഷകൾ:</strong> എഴുതേണ്ട പ്രധാന പരീക്ഷകളെക്കുറിച്ചറിയാം",
+        btnStartQuiz: "🚀 ക്വിസ് ആരംഭിക്കുക",
+        voiceLabel: "നിങ്ങളുടെ ഭാഷയിൽ കേൾക്കുക:",
+        readAloud: "വായിച്ചു കേൾക്കുക",
+        stopAudio: "നിർത്തുക",
+        question: "ചോദ്യം",
+        of: "/",
+        completed: "പൂർത്തിയായി",
+        levelTag10: "നില: പത്താം ക്ലാസ്സിന് ശേഷം",
+        levelTag12: "നില: പ്ലസ് ടു വിന് ശേഷം",
+        levelTagDip: "നില: ഡിപ്ലോമയ്ക്ക് ശേഷം",
+        resultsTitle: "🎯 നിങ്ങൾക്കായുള്ള മികച്ച 3 ശുപാർശകൾ",
+        resultsSubtitle: "നിങ്ങളുടെ ഉത്തരങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ള മികച്ച കോഴ്സുകളും പ്രവേശന പരീക്ഷകളും:",
+        rankBest: "🥇 ഏറ്റവും അനുയോജ്യം",
+        rankStrong: "🥈 മികച്ച ചോയ്സ്",
+        rankAlternative: "🥉 നല്ലൊരു വഴി",
+        matchRating: "മാച്ച് റേറ്റിംഗ്",
+        whyMatches: "🎯 <strong>ഇതെന്തുകൊണ്ട് അനുയോജ്യമാണ്:</strong> നിങ്ങളുടെ താല്പര്യങ്ങൾ ഈ കരിയറിന് തികച്ചും യോജിച്ചതാണ്.",
+        roadmap: "🗺️ റോഡ്മാപ്പ്:",
+        viewDetails: "കോഴ്സ് വിവരങ്ങളും അടുത്ത ഘട്ടങ്ങളും കാണുക ➔",
+        checkAllExams: "📝 പ്രവേശന പരീക്ഷകളുടെ വിവരങ്ങൾ കാണുക",
+        retakeQuiz: "🔄 വീണ്ടും ക്വിസ് ചെയ്യുക",
+        changeLevel: "വിദ്യാഭ്യാസ നില മാറ്റുക",
+        backResults: "⬅️ ഫലങ്ങളിലേക്ക് മടങ്ങുക",
+        backMatches: "എന്റെ മികച്ച 3 ചോയ്സുകളിലേക്ക് മടങ്ങുക",
+        secWhat: "📖 എന്താണ് ഈ കോഴ്സ്?",
+        secDuration: "⏳ കാലാവധിയും യോഗ്യതയും",
+        secExams: "📝 എഴുതേണ്ട പ്രവേശന പരീക്ഷകൾ",
+        secJobs: "💼 തൊഴിലവസരങ്ങൾ",
+        secSteps: "🗺️ അടുത്തതായി ചെയ്യേണ്ട കാര്യങ്ങൾ",
+        secTip: "വിദ്യാർത്ഥികൾക്കുള്ള നിർദ്ദേശം:",
+        examsHubTitle: "📝 പ്രവേശന പരീക്ഷാ ഡയറക്ടറി",
+        examsHubSubtitle: "ഉന്നത വിദ്യാഭ്യാസ പ്രവേശനത്തിനായുള്ള പ്രധാന പരീക്ഷകൾ:",
+        filterAll: "എല്ലാ പരീക്ഷകളും",
+        filter10th: "പത്താം ക്ലാസ്സ് ശേഷം",
+        filter12th: "പ്ലസ് ടു ശേഷം",
+        filterDip: "ഡിപ്ലോമ ശേഷം",
+        backFromExams: "⬅️ പിന്നിലേക്ക്",
+        disclaimer: "⚠️ <strong>ശ്രദ്ധിക്കുക:</strong> ഇതൊരു മാർഗ്ഗനിർദ്ദേശം മാത്രമാണ്. നിങ്ങളുടെ അധ്യാപകരോടും മാതാപിതാക്കളോടും സംസാരിക്കുക.",
+        confirmHome: "ഹോമിലേക്ക് മടങ്ങാൻ ആഗ്രഹിക്കുന്നുവോ? നിലവിലെ പുരോഗതി നഷ്ടപ്പെടും."
+      }
+    };
+
+    /* ==========================================================
+       2. ENTRANCE EXAMS MASTER DIRECTORY (All Levels)
+       ========================================================== */
+    const ENTRANCE_EXAMS_DATABASE = [
+      // 10th Level Entrance Exams
+      {
+        id: "polycet",
+        level: "10th",
+        name: "POLYCET (Polytechnic Common Entrance Test)",
+        conductedBy: "State Technical Education Boards (TS, AP, etc.)",
+        forCourses: ["Polytechnic Diploma in Engineering (Mech, EEE, Civil, CSE, ECE)"],
+        eligibility: "Passed SSC / 10th Class with Mathematics & Science",
+        pattern: "120 MCQs (Maths: 60, Physics: 30, Chemistry: 30)",
+        timeline: "Exam usually conducted in April - May",
+        desc: {
+          en: "Gateway exam to join 3-year government and private engineering polytechnic diploma colleges.",
+          te: "3 సంవత్సరాల పాలిటెక్నిక్ ఇంజనీరింగ్ డిప్లొమా కాలేజీల్లో చేరడానికి రాష్ట్ర స్థాయి ప్రవేశ పరీక్ష.",
+          hi: "3 वर्षीय इंजीनियरिंग पॉलिटेक्निक डिप्लोमा में प्रवेश के लिए राज्य स्तरीय परीक्षा।",
+          ta: "பாலிடெக்னிக் டிப்ளமோ கல்லூரிகளில் சேர மாநில அளவிலான நுழைவுத் தேர்வு.",
+          kn: "ಪಾಲಿಟೆಕ್ನಿಕ್ ಡಿಪ್ಲೊಮಾ ಪ್ರವೇಶಕ್ಕಾಗಿ ರಾಜ್ಯ ಮಟ್ಟದ ಪರೀಕ್ಷೆ.",
+          ml: "പോളിടെക്നിക് ഡിപ്ലോമ പ്രവേശനത്തിനായുള്ള സംസ്ഥാന പ്രവേശന പരീക്ഷ."
+        }
+      },
+      {
+        id: "aprjc",
+        level: "10th",
+        name: "TSRJC / APRJC CET (Residential Junior College Entrance)",
+        conductedBy: "Residential Educational Institutions Societies",
+        forCourses: ["Intermediate MPC, BiPC, MEC with Free Education & Hostel"],
+        eligibility: "10th passed with minimum GPA requirement",
+        pattern: "Objective MCQs based on Class 10 Syllabus",
+        timeline: "Exam in April / May",
+        desc: {
+          en: "Offers 100% free high-quality Intermediate education, food, and accommodation for meritorious students.",
+          te: "ప్రతిభావంతులైన విద్యార్థులకు ఉచిత ఇంటర్ విద్య, హాస్టల్ మరియు వసతి కల్పించే ప్రవేశ పరీక్ష.",
+          hi: "प्रतिभाशाली छात्रों के लिए मुफ्त इंटरमीडिएट शिक्षा और छात्रावास प्रदान करने वाली परीक्षा।",
+          ta: "இலவச மேல்நிலைக் கல்வி மற்றும் தங்குமிடம் வழங்கும் நுழைவுத் தேர்வு.",
+          kn: "ಉಚಿತ ವಸತಿಯುತ ಪಿಯುಸಿ ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ.",
+          ml: "സൗജന്യ പ്ലസ് ടു പഠനവും ഹോസ്റ്റലും നൽകുന്ന പ്രവേശന പരീക്ഷ."
+        }
+      },
+      {
+        id: "iti_merit",
+        level: "10th",
+        name: "State ITI Merit Admission Counselling",
+        conductedBy: "Department of Employment and Training (State Govts)",
+        forCourses: ["ITI Trades (Electrician, Fitter, Welder, COPA, Mechanic)"],
+        eligibility: "10th Pass (Direct merit without tough exam)",
+        pattern: "Based on 10th Class Board marks",
+        timeline: "Admissions start in June / July",
+        desc: {
+          en: "Direct admission process into government ITI institutes for rapid vocational and technician skills.",
+          te: "10వ మార్కుల ఆధారంగా ప్రభుత్వ ITI లలో చేరి వెంటనే ఉద్యోగ నైపుణ్యాలు పొందే ప్రక్రియ.",
+          hi: "10वीं के अंकों के आधार पर सरकारी ITI संस्थानों में त्वरित तकनीकी प्रशिक्षण का अवसर।",
+          ta: "10ஆம் வகுப்பு மதிப்பெண்கள் அடிப்படையில் அரசு ITI சேர்க்கை.",
+          kn: "10ನೇ ಅಂಕಗಳ ಆಧಾರದ ಮೇಲೆ ಐಟಿಐ ತರಬೇತಿ ಪ್ರವೇಶ.",
+          ml: "പത്താം ക്ലാസ്സ് മാർക്കിന്റെ അടിസ്ഥാനത്തിൽ ഐടിഐ അഡ്മിഷൻ."
+        }
+      },
+
+      // 12th Level Entrance Exams
+      {
+        id: "jee_main",
+        level: "12th",
+        name: "JEE Main & JEE Advanced",
+        conductedBy: "National Testing Agency (NTA) & IITs",
+        forCourses: ["B.Tech / B.E. at IITs, NITs, IIITs & Top Engineering Colleges"],
+        eligibility: "12th with Physics, Chemistry & Mathematics (75% in boards)",
+        pattern: "Computer-Based Test (Maths, Physics, Chemistry MCQs & Numerical)",
+        timeline: "Session 1: Jan, Session 2: April; Advanced: May",
+        desc: {
+          en: "India's premier engineering entrance test for admissions into premier IITs, NITs, and IIITs.",
+          te: "IITలు, NITలు మరియు జాతీయ ఇంజనీరింగ్ కాలేజీల్లో సీటు కోసం అత్యున్నత ప్రవేశ పరీక్ష.",
+          hi: "आईआईटी, एनआईटी और देश के शीर्ष इंजीनियरिंग कॉलेजों में प्रवेश हेतु राष्ट्रीय परीक्षा।",
+          ta: "ஐஐடி மற்றும் என்ஐடி கல்லூரிகளில் சேர தேசிய அளவிலான பொறியியல் நுழைவுத் தேர்வு.",
+          kn: "ಐಐಟಿ ಮತ್ತು ಎನ್‌ಐಟಿ ಕಾಲೇಜುಗಳ ಪ್ರವೇಶಕ್ಕಾಗಿ ಭಾರತದ ಪ್ರಮುಖ ಪರೀಕ್ಷೆ.",
+          ml: "ഐഐടി, എൻഐടി പ്രവേശനത്തിനായുള്ള ദേശീയ എൻജിനീയറിങ് പരീക്ഷ."
+        }
+      },
+      {
+        id: "neet_ug",
+        level: "12th",
+        name: "NEET-UG (National Eligibility cum Entrance Test)",
+        conductedBy: "National Testing Agency (NTA)",
+        forCourses: ["MBBS, BDS, BAMS, BHMS, B.V.Sc & B.Sc Nursing"],
+        eligibility: "12th with Physics, Chemistry & Biology (BiPC)",
+        pattern: "Pen & Paper (Physics: 45, Chem: 45, Biology: 90 questions; Total: 720 Marks)",
+        timeline: "Conducted once a year in May",
+        desc: {
+          en: "The mandatory single national entrance examination for all medical, dental, and AYUSH colleges in India.",
+          te: "భారతదేశంలో డాక్టర్ (MBBS, BDS) మరియు ఆయుష్ కోర్సులలో చేరడానికి ఏకైక జాతీయ ప్రవేశ పరీక్ష.",
+          hi: "भारत में मेडिकल (एमबीबीएस, बीडीएस) में प्रवेश के लिए एकमात्र राष्ट्रीय परीक्षा।",
+          ta: "மருத்துவப் படிப்பு சேர்க்கைக்கான கட்டாய தேசிய நுழைவுத் தேர்வு.",
+          kn: "ವೈದ್ಯಕೀಯ (MBBS/BDS) ಪ್ರವೇಶಕ್ಕಾಗಿ ಭಾರತದ ಏಕೈಕ ರಾಷ್ಟ್ರೀಯ ಪರೀಕ್ಷೆ.",
+          ml: "മെഡിക്കൽ പഠനത്തിനായുള്ള ഏകീകൃത ദേശീയ പ്രവേശന പരീക്ഷ."
+        }
+      },
+      {
+        id: "state_cet",
+        level: "12th",
+        name: "State CETs (EAPCET / KCET / MHT-CET / KEAM)",
+        conductedBy: "State Higher Education Councils",
+        forCourses: ["B.Tech, B.Pharmacy, B.Sc Agriculture in State Colleges"],
+        eligibility: "12th with MPC (Engineering) or BiPC (Agriculture/Pharma)",
+        pattern: "Computer Based Test covering Intermediate 1st & 2nd Year syllabus",
+        timeline: "Exams conducted in April - May",
+        desc: {
+          en: "State-level gateway for university and government-aided professional engineering and pharma colleges.",
+          te: "రాష్ట్ర స్థాయి విశ్వవిద్యాలయాలు మరియు కాలేజీలలో ఇంజనీరింగ్, ఫార్మసీ, అగ్రికల్చర్ సీట్ల కోసం పరీక్ష.",
+          hi: "राज्य स्तरीय इंजीनियरिंग, फार्मेसी और कृषि कॉलेजों में प्रवेश हेतु परीक्षा।",
+          ta: "மாநில அளவிலான பொறியியல், விவசாயம் மற்றும் பார்மசி சேர்க்கை தேர்வுகள்.",
+          kn: "ರಾಜ್ಯ ಮಟ್ಟದ ಇಂಜಿನಿಯರಿಂಗ್, ಕೃಷಿ ಮತ್ತು ಫಾರ್ಮಸಿ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು.",
+          ml: "സംസ്ഥാനത്തെ പ്രൊഫഷണൽ കോഴ്സുകളിലേക്കുള്ള പ്രവേശന പരീക്ഷ."
+        }
+      },
+      {
+        id: "cuet_ug",
+        level: "12th",
+        name: "CUET-UG (Common University Entrance Test)",
+        conductedBy: "National Testing Agency (NTA)",
+        forCourses: ["B.Com, BA, B.Sc, BBA in Delhi University, BHU, Hyderabad Central Univ, etc."],
+        eligibility: "12th Pass from any recognized stream",
+        pattern: "Language test + Domain specific subjects + General Test",
+        timeline: "Conducted in May - June",
+        desc: {
+          en: "Single gateway to get admission into all Central Universities and top colleges without cut-off stress.",
+          te: "ఢిల్లీ యూనివర్సిటీ, సెంట్రల్ యూనివర్సిటీలలో B.A, B.Com, B.Sc లో చేరడానికి జాతీయ ప్రవేశ పరీక్ష.",
+          hi: "देश के सभी केंद्रीय विश्वविद्यालयों (जैसे डीयू, बीएचयू) में स्नातक में प्रवेश की परीक्षा।",
+          ta: "மத்தியப் பல்கலைக்கழகங்களில் சேருவதற்கான தேசிய பொது நுழைவுத் தேர்வு.",
+          kn: "ಕೇಂದ್ರೀಯ ವಿಶ್ವವಿದ್ಯಾಲಯಗಳ ಪದವಿ ಪ್ರವೇಶಕ್ಕಾಗಿ ರಾಷ್ಟ್ರೀಯ ಪರೀಕ್ಷೆ.",
+          ml: "കേന്ദ്ര സർവകലാശാലകളിലെ ഡിഗ്രി പ്രവേശനത്തിനായുള്ള പരീക്ഷ."
+        }
+      },
+      {
+        id: "clat_law",
+        level: "12th",
+        name: "CLAT (Common Law Admission Test)",
+        conductedBy: "Consortium of National Law Universities",
+        forCourses: ["5-Year Integrated BA LLB / BBA LLB in National Law Universities (NLUs)"],
+        eligibility: "12th Pass with minimum 45% marks (Any stream: Arts, Commerce, Science)",
+        pattern: "Reading Comprehension, Legal Reasoning, Logical Reasoning, Current Affairs",
+        timeline: "Conducted in December (for next academic year)",
+        desc: {
+          en: "Gateway into India's top National Law Universities (NLUs) for prestigious corporate and litigation law.",
+          te: "భారతదేశంలోని ప్రతిష్టాత్మక నేషనల్ లా యూనివర్సిటీలలో (NLU) 5 ఏళ్ల న్యాయవాద విద్య కోసం పరీక్ష.",
+          hi: "देश के प्रतिष्ठित नेशनल लॉ यूनिवर्सिटी (NLU) में 5 वर्षीय कानून की पढ़ाई हेतु परीक्षा।",
+          ta: "தேசிய சட்டப் பல்கலைக்கழகங்களில் சேர அகில இந்திய சட்ட நுழைவுத் தேர்வு.",
+          kn: "ನ್ಯಾಷನಲ್ ಲಾ ಯೂನಿವರ್ಸಿಟಿಗಳಲ್ಲಿ 5 ವರ್ಷಗಳ ಕಾನೂನು ಪ್ರವೇಶ ಪರೀಕ್ಷೆ.",
+          ml: "ദേശീയ നിയമ സർവകലാശാലകളിലെ ലോ പ്രവേശനത്തിനായുള്ള പരീക്ഷ."
+        }
+      },
+      {
+        id: "nda_exam",
+        level: "12th",
+        name: "UPSC NDA & NA Examination",
+        conductedBy: "Union Public Service Commission (UPSC)",
+        forCourses: ["Army, Navy, Air Force Officer Training at Khadakwasla"],
+        eligibility: "12th appearing/passed (MPC for Air Force/Navy; Any stream for Army)",
+        pattern: "Mathematics (300 Marks) + General Ability Test (600 Marks) + SSB Interview",
+        timeline: "Conducted twice a year (NDA 1 in April, NDA 2 in Sept)",
+        desc: {
+          en: "Become a commissioned military officer right after 12th with full government scholarship and elite status.",
+          te: "12వ తర్వాత భారత సైన్యం, నౌకాదళం, వాయుసేనలో గెజిటెడ్ ఆఫీసర్ హోదా కోసం నిర్వహించే పరీక్ష.",
+          hi: "12वीं के तुरंत बाद सेना, नौसेना और वायुसेना में ऑफिसर बनने की प्रतिष्ठित राष्ट्रीय परीक्षा।",
+          ta: "முப்படைகளில் அதிகாரியாக சேருவதற்கான யூனியன் பப்ளிக் சர்வீஸ் கமிஷன் தேர்வு.",
+          kn: "ರಕ್ಷಣಾ ಪಡೆಗಳಲ್ಲಿ (ಸೇನೆ, ನೌಕಾಪಡೆ, ವಾಯುಪಡೆ) ಅಧಿಕಾರಿ ತರಬೇತಿಗಾಗಿ ಪರೀಕ್ಷೆ.",
+          ml: "കര, നാവിക, വ്യോമസേനകളിൽ ഓഫീസറാകാനുള്ള അഭിമാനകരമായ പരീക്ഷ."
+        }
+      },
+      {
+        id: "ca_foundation",
+        level: "12th",
+        name: "CA Foundation / CMA Foundation",
+        conductedBy: "ICAI (Institute of Chartered Accountants of India)",
+        forCourses: ["Chartered Accountancy (CA) / Cost Management Accountant (CMA)"],
+        eligibility: "Registered with ICAI after 10th; appear after writing 12th exams",
+        pattern: "4 Papers (Accounting, Business Law, Quantitative Aptitude, Economics)",
+        timeline: "Conducted twice a year (May/June & Nov/Dec)",
+        desc: {
+          en: "First step to becoming a high-earning certified Chartered Accountant with zero mandatory college fees.",
+          te: "చార్టర్డ్ అకౌంటెంట్ (CA) కావడానికి మొదటి మెట్టు; స్వయం అధ్యయనంతో కూడా సాధించవచ్చు.",
+          hi: "चार्टर्ड अकाउंटेंट (सीए) बनने की पहली सीढ़ी; बेहद सम्मानजनक और आत्मनिर्भर परीक्षा।",
+          ta: "சார்ட்டர்ட் அக்கவுண்டன்ட் (CA) ஆவதற்கான முதற்கட்ட தேசிய தேர்வு.",
+          kn: "ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್ (CA) ಆಗಲು ಮೊದಲ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ.",
+          ml: "ചാർട്ടേഡ് അക്കൗണ്ടന്റ് (സിഎ) ആകാനുള്ള ആദ്യ പടി."
+        }
+      },
+
+      // Diploma Level Entrance Exams
+      {
+        id: "ecet_leet",
+        level: "diploma",
+        name: "ECET / LEET (Lateral Entry Common Entrance Test)",
+        conductedBy: "State Technical Higher Education Councils",
+        forCourses: ["Direct 2nd Year (3rd Sem) B.Tech Admission in Engineering Colleges"],
+        eligibility: "Passed 3-year Polytechnic Diploma in Engineering",
+        pattern: "200 Marks (Maths: 50, Physics: 25, Chemistry: 25, Core Engineering: 100)",
+        timeline: "Exam in May",
+        desc: {
+          en: "Allows diploma holders to skip 1st-year general subjects and join directly into 2nd year B.Tech.",
+          te: "డిప్లొమా విద్యార్థులు నేరుగా B.Tech 2వ సంవత్సరంలో చేరేందుకు వీలు కల్పించే రాష్ట్ర స్థాయి పరీక్ష.",
+          hi: "डिप्लोमा छात्रों को सीधे बी.टेक के द्वितीय वर्ष में प्रवेश देने वाली लेटरल एंट्री परीक्षा।",
+          ta: "டிப்ளமோ முடித்தவர்கள் நேரடியாக B.Tech 2ஆம் ஆண்டில் சேர உதவும் தேர்வு.",
+          kn: "ಡಿಪ್ಲೊಮಾದಿಂದ ನೇರವಾಗಿ B.Tech 2ನೇ ವರ್ಷಕ್ಕೆ ಪ್ರವೇಶ ಕಲ್ಪಿಸುವ ಪರೀಕ್ಷೆ.",
+          ml: "ഡിപ്ലോമ കഴിഞ്ഞവർക്ക് ബി.ടെക് രണ്ടാം വർഷത്തിലേക്ക് നേരിട്ട് പ്രവേശനം നൽകുന്ന പരീക്ഷ."
+        }
+      },
+      {
+        id: "rrb_je",
+        level: "diploma",
+        name: "RRB JE & SSC JE (Junior Engineer Recruitment)",
+        conductedBy: "Railway Recruitment Boards & Staff Selection Commission",
+        forCourses: ["Junior Engineer in Indian Railways, CPWD, MES, Central Water Commission"],
+        eligibility: "3-year Diploma in Civil, Mechanical, Electrical, Electronics",
+        pattern: "CBT Stage 1 (Reasoning, Math, Science) + CBT Stage 2 (Technical Branch Syllabus)",
+        timeline: "Annual / Periodic Government Notifications",
+        desc: {
+          en: "Prestigious permanent central government technical engineer posts with government quarters and perks.",
+          te: "డిప్లొమా అర్హతతో భారత రైల్వేలు మరియు కేంద్ర ప్రభుత్వంలో శాశ్వత జూనియర్ ఇంజనీర్ ఉద్యోగాలు.",
+          hi: "डिप्लोमा के आधार पर रेलवे और केंद्रीय विभागों में स्थायी जूनियर इंजीनियर की भर्ती परीक्षा।",
+          ta: "ரயில்வே மற்றும் மத்திய அரசில் நிரந்தர ஜூனியர் இன்ஜினியர் பணிக்கான தேர்வு.",
+          kn: "ರೈಲ್ವೆ ಮತ್ತು ಕೇಂದ್ರ ಸರ್ಕಾರದಲ್ಲಿ ಜೂನಿಯರ್ ಇಂಜಿನಿಯರ್ ಉದ್ಯೋಗ ಪರೀಕ್ಷೆ.",
+          ml: "റയിൽവേയിലും കേന്ദ്ര സർവീസിലും ജൂനിയർ എൻജിനീയർ ജോലിക്കുള്ള പരീക്ഷ."
+        }
+      }
+    ];
+
+    /* ==========================================================
+       3. 6-QUESTION QUIZ ENGINE (Curated, Fast, High-Impact)
+       ========================================================== */
+    const QUIZ_QUESTIONS = {
+      // 10th Level: 6 Questions
+      "10th": [
+        {
+          tag: { en: "Favorite Subjects", te: "ఇష్టమైన సబ్జెక్టులు", hi: "पसंदीदा विषय", ta: "விருப்பமான பாடம்", kn: "ನೆಚ್ಚಿನ ವಿಷಯ", ml: "ഇഷ്ട വിഷയം" },
+          question: {
+            en: "Which school subjects did you enjoy studying the most?",
+            te: "పాఠశాలలో మీరు ఏ సబ్జెక్టులను ఎక్కువగా ఇష్టపడి చదివారు?",
+            hi: "स्कूल में आपको कौन से विषय पढ़ने में सबसे अधिक आनंद आया?",
+            ta: "பள்ளியில் எந்தப் பாடங்களை அதிகம் விரும்பிப் படித்தீர்கள்?",
+            kn: "ಶಾಲೆಯಲ್ಲಿ ನೀವು ಯಾವ ವಿಷಯಗಳನ್ನು ಹೆಚ್ಚು ಇಷ್ಟಪಟ್ಟು ಓದಿದ್ದೀರಿ?",
+            ml: "സ്കൂളിൽ പഠിക്കുമ്പോൾ നിങ്ങൾക്ക് ഏറ്റവും ഇഷ്ടപ്പെട്ട വിഷയങ്ങൾ ഏതാണ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Mathematics and Physical Science (calculating, formulas)",
+                te: "గణితం మరియు భౌతిక రసాయన శాస్త్రాలు (లెక్కలు, సూత్రాలు)",
+                hi: "गणित और भौतिक विज्ञान (गणना, सूत्र हल करना)",
+                ta: "கணிதம் மற்றும் இயற்பியல் (கணக்கீடுகள், சூத்திரங்கள்)",
+                kn: "ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ (ಲೆಕ್ಕಾಚಾರ, ಸೂತ್ರಗಳು)",
+                ml: "കണക്കും ഫിസിക്സും (കണക്കുകൂട്ടലുകൾ, സമവാക്യങ്ങൾ)"
+              },
+              points: { mpc: 3, polytechnic: 2, mec: 1 }
+            },
+            {
+              text: {
+                en: "Biology and Living World (human body, plants, health)",
+                te: "జీవశాస్త్రం మరియు ప్రకృతి (మానవ శరీరం, మొక్కలు, ఆరోగ్యం)",
+                hi: "जीव विज्ञान और प्रकृति (मानव शरीर, पौधे, स्वास्थ्य)",
+                ta: "உயிரியல் மற்றும் இயற்கை (மனித உடல், தாவரங்கள்)",
+                kn: "ಜೀವಶಾಸ್ತ್ರ ಮತ್ತು ಪ್ರಕೃತಿ (ಮಾನವ ದೇಹ, ಸಸ್ಯಗಳು, ಆರೋಗ್ಯ)",
+                ml: "ബയോളജിയും ജീവലോകവും (മനുഷ്യശരീരം, സസ്യങ്ങൾ)"
+              },
+              points: { bipc: 3 }
+            },
+            {
+              text: {
+                en: "Social Studies, Business, Money and Public Governance",
+                te: "సాంఘిక శాస్త్రం, వ్యాపారం, ధనం మరియు పాలన",
+                hi: "सामाजिक विज्ञान, व्यापार, धन और सरकार",
+                ta: "சமூக அறிவியல், வணிகம், பணம் மற்றும் நிர்வாகம்",
+                kn: "ಸಮಾಜ ವಿಜ್ಞಾನ, ವ್ಯಾಪಾರ, ಹಣ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಆಡಳಿತ",
+                ml: "സോഷ്യൽ സയൻസ്, ബിസിനസ്സ്, പണം, രാഷ്ട്രീയം"
+              },
+              points: { mec: 2, cec: 3, hec: 2 }
+            },
+            {
+              text: {
+                en: "Hands-on tools, machines, wiring or repair work",
+                te: "చేతులతో పనిముట్లు, యంత్రాలు, వైరింగ్ లేదా రిపేర్ పనులు",
+                hi: "हाथ के औजार, मशीनें, वायरिंग या मरम्मत का काम",
+                ta: "கருவிகள், இயந்திரங்கள், வயரிங் அல்லது பழுதுபார்க்கும் வேலைகள்",
+                kn: "ಉಪಕರಣಗಳು, ಯಂತ್ರಗಳು, ವೈರಿಂಗ್ ಅಥವಾ ದುರಸ್ತಿ ಕೆಲಸಗಳು",
+                ml: "ഉപകരണങ്ങൾ, മെഷീനുകൾ, വയറിങ് അല്ലെങ്കിൽ റിപ്പയർ പണികൾ"
+              },
+              points: { polytechnic: 3, iti: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Workplace Vision", te: "పని వాతావరణం", hi: "कार्यस्थल", ta: "பணிச்சூழல்", kn: "ಕೆಲಸದ ಸ್ಥಳ", ml: "ജോലിസ്ഥലം" },
+          question: {
+            en: "Where do you picture yourself working happily in the future?",
+            te: "భవిష్యత్తులో మీరు ఎక్కడ సంతోషంగా పనిచేయాలని అనుకుంటున్నారు?",
+            hi: "भविष्य में आप किस प्रकार के कार्यस्थल पर काम करना पसंद करेंगे?",
+            ta: "எதிர்காலத்தில் எந்த பணியிடத்தில் மகிழ்ச்சியாக வேலை செய்ய விரும்புகிறீர்கள்?",
+            kn: "ಭವಿಷ್ಯದಲ್ಲಿ ನೀವು ಎಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಹೆಚ್ಚು ಸಂತೋಷಪಡುತ್ತೀರಿ?",
+            ml: "ഭാവിയിൽ ഏത് തരത്തിലുള്ള തൊഴിൽ സാഹചര്യത്തിൽ പ്രവർത്തിക്കാനാണ് ആഗ്രഹം?"
+          },
+          options: [
+            {
+              text: {
+                en: "Modern IT software company, tech lab or design office",
+                te: "ఆధునిక IT సాఫ్ట్‌వేర్ కంపెనీ లేదా సాంకేతిక ప్రయోగశాల",
+                hi: "आधुनिक आईटी सॉफ्टवेयर कंपनी या तकनीकी लैब",
+                ta: "நவீன ஐடி மென்பொருள் நிறுவனம் அல்லது தொழில்நுட்ப ஆய்வகம்",
+                kn: "ಆಧುನಿಕ ಐಟಿ ಸಾಫ್ಟ್‌ವೇರ್ ಕಂಪನಿ ಅಥವಾ ತಾಂತ್ರಿಕ ಲ್ಯಾಬ್",
+                ml: "ഐടി സോഫ്റ്റ്‌വെയർ കമ്പനി അല്ലെങ്കിൽ ടെക് ലാബ്"
+              },
+              points: { mpc: 3, polytechnic: 2 }
+            },
+            {
+              text: {
+                en: "Hospital, clinic, pharmacy or agricultural research farm",
+                te: "హాస్పిటల్, క్లినిక్, ఫార్మసీ లేదా వ్యవసాయ క్షేత్రం",
+                hi: "अस्पताल, क्लिनिक, फार्मेसी या कृषि फार्म",
+                ta: "மருத்துவமனை, கிளினிக் அல்லது விவசாய பண்ணை",
+                kn: "ಆಸ್ಪತ್ರೆ, ಕ್ಲಿನಿಕ್ ಅಥವಾ ಕೃಷಿ ಸಂಶೋಧನಾ ಫಾರ್ಮ್",
+                ml: "ആശുപത്രി, ക്ലിനിക്ക്, ഫാർമസി അല്ലെങ്കിൽ അഗ്രികൾച്ചർ ഫാം"
+              },
+              points: { bipc: 3 }
+            },
+            {
+              text: {
+                en: "Banking finance office, corporate desk or courtroom",
+                te: "బ్యాంకు, కార్పొరేట్ ఫైనాన్స్ ఆఫీస్ లేదా న్యాయస్థానం",
+                hi: "बैंक, वित्तीय संस्थान, कॉर्पोरेट ऑफिस या अदालत",
+                ta: "வங்கி, கார்ப்பரேட் நிதி அலுவலகம் அல்லது நீதிமன்றம்",
+                kn: "ಬ್ಯಾಂಕ್, ಹಣಕಾಸು ಕಚೇರಿ ಅಥವಾ ನ್ಯಾಯಾಲಯ",
+                ml: "ബാങ്ക്, ഫിനാൻസ് ഓഫീസ് അല്ലെങ്കിൽ കോടതി"
+              },
+              points: { mec: 3, cec: 3, hec: 2 }
+            },
+            {
+              text: {
+                en: "Factory plant, engineering site or running my own service agency",
+                te: "ఫ్యాక్టరీ ప్లాంట్, ఇంజనీరింగ్ సైట్ లేదా సొంత సర్వీస్ షాప్",
+                hi: "कारखाना, इंजीनियरिंग साइट या अपनी खुद की वर्कशॉप",
+                ta: "தொழிற்சாலை, கட்டுமான தளம் அல்லது சொந்த பணிமனை",
+                kn: "ಫ್ಯಾಕ್ಟರಿ, ಇಂಜಿನಿಯರಿಂಗ್ ಸೈಟ್ ಅಥವಾ ಸ್ವಂತ ಸರ್ವಿಸ್ ಸೆಂಟರ್",
+                ml: "ഫാക്ടറി, എൻജിനീയറിങ് സൈറ്റ് അല്ലെങ്കിൽ സ്വന്തം വർക്ക്ഷോപ്പ്"
+              },
+              points: { polytechnic: 3, iti: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Math & Numbers", te: "గణితం & లెక్కలు", hi: "गणित में रुचि", ta: "கணிதம்", kn: "ಗಣಿತ ಆಸಕ್ತಿ", ml: "കണക്കിലെ താല്പര്യം" },
+          question: {
+            en: "What is your honest comfort level with Mathematics?",
+            te: "గణితం (Mathematics) లో మీ సామర్థ్యం ఎలా ఉంటుంది?",
+            hi: "गणित विषय के साथ आपका अनुभव और आत्मविश्वास कैसा है?",
+            ta: "கணிதப் பாடத்தில் உங்கள் உண்மையான ஆர்வம் மற்றும் திறமை எப்படி?",
+            kn: "ಗಣಿತ ವಿಷಯದಲ್ಲಿ ನಿಮ್ಮ ನಿಜವಾದ ಆಸಕ್ತಿ ಮತ್ತು ಸಾಮರ್ಥ್ಯ ಹೇಗಿದೆ?",
+            ml: "കണക്ക് വിഷയത്തോട് നിങ്ങൾക്ക് എത്രത്തോളം താല്പര്യവും ആത്മവിശ്വാസവുമുണ്ട്?"
+          },
+          options: [
+            {
+              text: {
+                en: "I love complex math, algebra and solving problem sets",
+                te: "నాకు క్లిష్టమైన లెక్కలు, సమీకరణాలు చేయడమంటే చాలా ఇష్టం",
+                hi: "मुझे कठिन गणितीय समीकरण और समस्याएं हल करना बहुत पसंद है",
+                ta: "கடினமான கணிதக் கணக்குகளைத் தீர்ப்பது எனக்கு மிகவும் பிடிக்கும்",
+                kn: "ನನಗೆ ಗಣಿತದ ಲೆಕ್ಕಗಳನ್ನು ಬಿಡಿಸುವುದು ತುಂಬಾ ಇಷ್ಟ",
+                ml: "കഠിനമായ കണക്കുകളും സമവാക്യങ്ങളും ചെയ്യാൻ എനിക്ക് വളരെ ഇഷ്ടമാണ്"
+              },
+              points: { mpc: 3, mec: 2 }
+            },
+            {
+              text: {
+                en: "I can manage commercial math and money accounting easily",
+                te: "వ్యాపార లెక్కలు, డబ్బుల లెక్కలు నేను సులభంగా చేయగలను",
+                hi: "व्यापारिक हिसाब-किताब और वाणिज्यिक गणित मैं आसानी से कर लेता हूँ",
+                ta: "வணிகக் கணக்குகள் மற்றும் பண வரவு செலவுகளை எளிதாக செய்வேன்",
+                kn: "ವಾಣಿಜ್ಯ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ಹಣಕಾಸಿನ ಲೆಕ್ಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಮಾಡುತ್ತೇನೆ",
+                ml: "ബിസിനസ്സ് കണക്കുകളും പണമിടപാടുകളും എനിക്ക് എളുപ്പമാണ്"
+              },
+              points: { mec: 3, cec: 3 }
+            },
+            {
+              text: {
+                en: "I prefer descriptive subjects, diagrams and theories over formulas",
+                te: "సూత్రాల కంటే వర్ణనాత్మక సబ్జెక్టులు, బొమ్మలు, సిద్ధాంతాలు ఇష్టం",
+                hi: "सूत्रों की तुलना में विस्तृत थ्योरी, आरेख और विवरण पसंद हैं",
+                ta: "சூத்திரங்களை விட தியரி, வரைபடங்கள் மற்றும் விவரிப்பு பாடங்கள் பிடிக்கும்",
+                kn: "ಸೂತ್ರಗಳಿಗಿಂತ ವಿವರಣಾತ್ಮಕ ವಿಷಯಗಳು ಮತ್ತು ರೇಖಾಚಿತ್ರಗಳು ಇಷ್ಟ",
+                ml: "ഫോർമുലകളേക്കാൾ തിയറിയും ചിത്രങ്ങളും വിവരണങ്ങളുമാണ് എനിക്കിഷ്ടം"
+              },
+              points: { bipc: 3, hec: 3 }
+            },
+            {
+              text: {
+                en: "I prefer practical measurements of real physical objects",
+                te: "నిజమైన వస్తువుల కొలతలు, ప్రాక్టికల్ పనులు మాత్రమే ఇష్టం",
+                hi: "मुझे केवल व्यावहारिक नाप-तौल और प्रैक्टिकल कार्य पसंद हैं",
+                ta: "நேரடி செய்முறை அளவீடுகள் மற்றும் செய்முறைப் பணிகள் பிடிக்கும்",
+                kn: "ನೈಜ ವಸ್ತುಗಳ ಪ್ರಾಯೋಗಿಕ ಅಳತೆಗಳು ಮತ್ತು ಪ್ರಾಕ್ಟಿಕಲ್ ಕೆಲಸ ಇಷ್ಟ",
+                ml: "പ്രാക്ടിക്കൽ അളവുകളും പരീക്ഷണങ്ങളുമാണ് എനിക്കിഷ്ടം"
+              },
+              points: { polytechnic: 3, iti: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Earning Timeline", te: "ఆదాయ కాలపరిమితి", hi: "कमाने की समयसीमा", ta: "வருவாய் காலக்கெடு", kn: "ಗಳಿಕೆಯ ಸಮಯ", ml: "ജോലി ലഭിക്കേണ്ട സമയം" },
+          question: {
+            en: "What is your financial timeline for completing studies and starting a career?",
+            te: "చదువు పూర్తి చేసి ఉద్యోగం లేదా సంపాదన ప్రారంభించడానికి మీ కాలపరిమితి ఏమిటి?",
+            hi: "पढ़ाई पूरी करके कमाई शुरू करने के लिए आपकी समयसीमा क्या है?",
+            ta: "படிப்பை முடித்துவிட்டு வேலைக்குச் செல்ல உங்கள் கால அளவு என்ன?",
+            kn: "ಓದು ಮುಗಿಸಿ ಉದ್ಯೋಗ ಅಥವಾ ಆದಾಯ ಗಳಿಸಲು ನಿಮ್ಮ ಸಮಯದ ಗುರಿ ಏನು?",
+            ml: "പഠനം പൂർത്തിയാക്കി എപ്പോഴാണ് നിങ്ങൾക്ക് ജോലിയിൽ പ്രവേശിക്കേണ്ടത്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Can invest 5 to 6 years for a premier professional degree (B.Tech, MBBS)",
+                te: "ఉన్నత డిగ్రీ (B.Tech, MBBS) కోసం 5-6 ఏళ్లు చదవగలను",
+                hi: "एक बड़ी डिग्री (बी.टेक, एमबीबीएस) के लिए 5-6 साल पढ़ाई कर सकता हूँ",
+                ta: "பெரிய பட்டப்படிப்பிற்கு (B.Tech, MBBS) 5-6 ஆண்டுகள் படிக்க முடியும்",
+                kn: "ಉನ್ನತ ಪದವಿಗೆ (B.Tech, MBBS) 5-6 ವರ್ಷಗಳು ಓದಲು ಸಿದ್ಧನಿದ್ದೇನೆ",
+                ml: "മികച്ച ഡിഗ്രിക്കായി (B.Tech, MBBS) 5-6 വർഷം പഠിക്കാൻ തയ്യാറാണ്"
+              },
+              points: { mpc: 3, bipc: 3, mec: 2 }
+            },
+            {
+              text: {
+                en: "Standard 3-year degree with affordable fees (B.Com, B.Sc, BA)",
+                te: "తక్కువ ఖర్చుతో 3 ఏళ్ల సాధారణ డిగ్రీ చదవాలనుకుంటున్నాను",
+                hi: "कम खर्च में 3 साल की सामान्य स्नातक डिग्री करना चाहता हूँ",
+                ta: "குறைந்த கட்டணத்தில் 3 வருட வழக்கமான பட்டப்படிப்பு",
+                kn: "ಕಡಿಮೆ ವೆಚ್ಚದಲ್ಲಿ 3 ವರ್ಷಗಳ ಸಾಮಾನ್ಯ ಪದವಿ ಓದಲು ಬಯಸುತ್ತೇನೆ",
+                ml: "ചെലവ് കുറഞ്ഞ 3 വർഷത്തെ ബിരുദ പഠനം (B.Com, B.Sc, BA)"
+              },
+              points: { cec: 3, hec: 3, mec: 1 }
+            },
+            {
+              text: {
+                en: "Hands-on diploma in 3 years with lateral entry or job options",
+                te: "3 ఏళ్లలో డిప్లొమా పూర్తి చేసి ఉద్యోగం లేదా లేటరల్ ఎంట్రీ కావాలి",
+                hi: "3 साल में डिप्लोमा करके नौकरी या लेटरल एंट्री का विकल्प चाहिए",
+                ta: "3 ஆண்டுகளில் டிப்ளமோ முடித்து வேலை அல்லது நேரடி பி.டெக் சேர்க்கை",
+                kn: "3 ವರ್ಷಗಳಲ್ಲಿ ಪಾಲಿಟೆಕ್ನಿಕ್ ಡಿಪ್ಲೊಮಾ ಮುಗಿಸಿ ಉದ್ಯೋಗ ಅಥವಾ ಬಿ.ಟೆಕ್",
+                ml: "3 വർഷം കൊണ്ട് ഡിപ്ലോമ കഴിഞ്ഞ് ജോലിയോ ലാറ്ററൽ എൻട്രിയോ"
+              },
+              points: { polytechnic: 3 }
+            },
+            {
+              text: {
+                en: "Need to start earning within 1 to 2 years to support family",
+                te: "కుటుంబానికి అండగా ఉండటానికి 1-2 ఏళ్లలోనే సంపాదన మొదలుపెట్టాలి",
+                hi: "परिवार की सहायता के लिए 1-2 साल में ही कमाना शुरू करना है",
+                ta: "குடும்ப சூழ்நிலைக்காக 1-2 ஆண்டுகளில் சம்பாதிக்கத் தொடங்க வேண்டும்",
+                kn: "ಕುಟುಂಬದ ನೆರವಿಗಾಗಿ 1-2 ವರ್ಷಗಳಲ್ಲಿ ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸಬೇಕು",
+                ml: "കുടുംബത്തെ സഹായിക്കാൻ 1-2 വർഷത്തിനുള്ളിൽ ജോലി നേടണം"
+              },
+              points: { iti: 3, cec: 1 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Practical Problem Solving", te: "సమస్య పరిష్కారం", hi: "समस्या समाधान", ta: "சிக்கல் தீர்க்கும் திறன்", kn: "ಸಮಸ್ಯೆ ಪರಿಹಾರ", ml: "പ്രായോഗിക ബുദ്ധി" },
+          question: {
+            en: "When an electrical gadget or computer stops working at home, what do you do?",
+            te: "ఇంట్లో ఏదైనా విద్యుత్ పరికరం లేదా కంప్యూటర్ పాడైతే మీరు ఏమి చేస్తారు?",
+            hi: "घर पर कोई इलेक्ट्रॉनिक उपकरण या कंप्यूटर खराब होने पर आप क्या करते हैं?",
+            ta: "வீட்டில் ஏதேனும் மின்சாதனம் பழுதானால் உங்கள் முதல் எதிர்வினை என்ன?",
+            kn: "ಮನೆಯಲ್ಲಿ ಯಾವುದಾದರೂ ಸಾಧನ ಅಥವಾ ಕಂಪ್ಯೂಟರ್ ಕೆಟ್ಟರೆ ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?",
+            ml: "വീട്ടിലെ ഏതെങ്കിലും ഉപകരണമോ കമ്പ്യൂട്ടറോ കേടായാൽ നിങ്ങൾ എന്താണ് ചെയ്യാറ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "I open it up or check YouTube videos to troubleshoot and repair it",
+                te: "యూట్యూబ్‌లో చూసి లేదా స్క్రూడ్రైవర్‌తో విప్పి రిపేర్ చేయడానికి ప్రయత్నిస్తాను",
+                hi: "मैं खुद खोलकर या यूट्यूब देखकर उसे ठीक करने की कोशिश करता हूँ",
+                ta: "நானே பிரித்துப் பார்த்து அல்லது யூடியூப் பார்த்து பழுதுபார்க்க முயல்வேன்",
+                kn: "ನಾನೇ ಬಿಚ್ಚಿ ಅಥವಾ ಯೂಟ್ಯೂಬ್ ನೋಡಿ ದುರಸ್ತಿ ಮಾಡಲು ಯತ್ನಿಸುತ್ತೇನೆ",
+                ml: "യൂട്യൂബ് നോക്കിയോ അഴിച്ചു പരിശോധിച്ചോ സ്വയം നന്നാക്കാൻ ശ്രമിക്കും"
+              },
+              points: { polytechnic: 3, iti: 3 }
+            },
+            {
+              text: {
+                en: "I think about the physical science or programming logic behind it",
+                te: "దాని వెనుక ఉన్న భౌతిక శాస్త్రం లేదా సాఫ్ట్‌వేర్ సూత్రాల గురించి ఆలోచిస్తాను",
+                hi: "मैं उसके पीछे के विज्ञान और सॉफ्टवेयर लॉजिक के बारे में सोचता हूँ",
+                ta: "அதன் பின்னால் உள்ள அறிவியல் அல்லது மென்பொருள் கொள்கைகளை சிந்திப்பேன்",
+                kn: "ಅದರ ಹಿಂದಿರುವ ವಿಜ್ಞಾನ ಅಥವಾ ಸಾಫ್ಟ್‌ವೇರ್ ತತ್ವಗಳ ಬಗ್ಗೆ ಯೋಚಿಸುತ್ತೇನೆ",
+                ml: "അതിന്റെ പിന്നിലെ ശാസ്ത്രീയ തത്വങ്ങളെക്കുറിച്ചോ കോഡിങ്ങിനെക്കുറിച്ചോ ചിന്തിക്കും"
+              },
+              points: { mpc: 3 }
+            },
+            {
+              text: {
+                en: "I calculate repair cost vs buying a new one with warranty",
+                te: "రిపేర్ ఖర్చు మరియు కొత్తది కొంటే వచ్చే లాభనష్టాలను లెక్కిస్తాను",
+                hi: "मैं मरम्मत की लागत और नया खरीदने के वित्तीय फायदे की तुलना करता हूँ",
+                ta: "பழுதுபார்க்கும் செலவையும் புதியது வாங்குவதையும் கணக்கிடுவேன்",
+                kn: "ದುರಸ್ತಿ ವೆಚ್ಚ ಮತ್ತು ಹೊಸದನ್ನು ಖರೀದಿಸುವ ಲೆಕ್ಕಾಚಾರ ಮಾಡುತ್ತೇನೆ",
+                ml: "റിപ്പയർ ചെയ്യാനുള്ള ചെലവും പുതിയത് വാങ്ങുന്നതും തമ്മിൽ താരതമ്യം ചെയ്യും"
+              },
+              points: { mec: 3, cec: 2 }
+            },
+            {
+              text: {
+                en: "I call an expert; I prefer creative writing, arts or reading books",
+                te: "టెక్నీషియన్‌ను పిలుస్తాను; నాకు పుస్తకాలు చదవడం లేదా కళలు ఇష్టం",
+                hi: "तकनीशियन को बुलाता हूँ; मुझे कला, लेखन और किताबें पढ़ना अधिक पसंद है",
+                ta: "பழுதுபார்ப்பவரை அழைப்பேன்; எனக்கு கலை மற்றும் புத்தகங்கள் வாசிப்பது பிடிக்கும்",
+                kn: "ತಜ್ಞರನ್ನು ಕರೆಯುತ್ತೇನೆ; ನನಗೆ ಸಾಹಿತ್ಯ, ಕಲೆ ಅಥವಾ ಓದುವುದು ಇಷ್ಟ",
+                ml: "ടെക്നീഷ്യനെ വിളിക്കും; എനിക്ക് പുസ്തകം വായിക്കാനും കലകളിലുമാണ് താല്പര്യം"
+              },
+              points: { hec: 3, bipc: 2 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Confidence & Target", te: "మార్కులు & ఆత్మవిశ్వాసం", hi: "अंक और लक्ष्य", ta: "மதிப்பெண் மற்றும் நம்பிக்கை", kn: "ಅಂಕ ಮತ್ತು ಗುರಿ", ml: "മാർക്കും ലക്ഷ്യവും" },
+          question: {
+            en: "How do you rate your 10th academic marks and competitive exam readiness?",
+            te: "మీ 10వ తరగతి మార్కులు మరియు పోటీ పరీక్షలను ఎదుర్కొనే ధైర్యం ఎలా ఉంది?",
+            hi: "आप अपने 10वीं के अंकों और प्रतियोगी परीक्षाओं की तैयारी को कैसे देखते हैं?",
+            ta: "உங்கள் 10ஆம் வகுப்பு மதிப்பெண்கள் மற்றும் போட்டித் தேர்வுக்கான தயார்நிலை எப்படி?",
+            kn: "ನಿಮ್ಮ 10ನೇ ತರಗತಿಯ ಅಂಕಗಳು ಮತ್ತು ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಯ ತಯಾರಿ ಹೇಗಿದೆ?",
+            ml: "പത്താം ക്ലാസ്സിലെ നിങ്ങളുടെ മാർക്കും പ്രവേശന പരീക്ഷകളെ നേരിടാനുള്ള ആത്മവിശ്വാസവും എങ്ങനെ?"
+          },
+          options: [
+            {
+              text: {
+                en: "High marks (80%+) - Ready to study dedicatedly for top national entrances",
+                te: "మంచి మార్కులు (80%+) - జాతీయ స్థాయి ప్రవేశ పరీక్షలకు కష్టపడి చదవగలను",
+                hi: "उच्च अंक (80%+) - कठिन राष्ट्रीय प्रवेश परीक्षाओं के लिए पूरी तरह तैयार",
+                ta: "அதிக மதிப்பெண்கள் (80%+) - கடினமான நுழைவுத் தேர்வுகளுக்கு தயாராக உள்ளேன்",
+                kn: "ಉತ್ತಮ ಅಂಕಗಳು (80%+) - ಕಠಿಣ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗೆ ಸಿದ್ಧನಿದ್ದೇನೆ",
+                ml: "ഉയർന്ന മാർക്ക് (80%+) - ദേശീയ പ്രവേശന പരീക്ഷകൾക്കായി കഠിനാധ്വാനം ചെയ്യാൻ തയ്യാറാണ്"
+              },
+              points: { mpc: 3, bipc: 3, mec: 2 }
+            },
+            {
+              text: {
+                en: "Moderate marks (60-80%) - Want a solid, dependable practical degree",
+                te: "మధ్యస్థ మార్కులు (60-80%) - సురక్షితమైన, స్థిరమైన కెరీర్ మార్గం కావాలి",
+                hi: "मध्यम अंक (60-80%) - एक संतुलित, सुरक्षित और व्यावहारिक करियर चाहिए",
+                ta: "நடுத்தர மதிப்பெண்கள் (60-80%) - நிலையான மற்றும் பயனுள்ள படிப்பு வேண்டும்",
+                kn: "ಮಧ್ಯಮ ಅಂಕಗಳು (60-80%) - ಸಮತೋಲಿತ ಮತ್ತು ಸುರಕ್ಷಿತ ವೃತ್ತಿಜೀವನ ಬೇಕು",
+                ml: "ശരാശരി മാർക്ക് (60-80%) - ഉറപ്പുള്ളതും സുരക്ഷിതവുമായ ഒരു കരിയർ വേണം"
+              },
+              points: { polytechnic: 2, cec: 2, mec: 2, mpc: 1 }
+            },
+            {
+              text: {
+                en: "Average marks (40-60%) - Looking for realistic skills and quick stability",
+                te: "సాధారణ మార్కులు (40-60%) - ప్రాక్టికల్ నైపుణ్యాలతో త్వరగా సెటిల్ అవ్వాలి",
+                hi: "सामान्य अंक (40-60%) - व्यावहारिक कौशल से जल्दी स्थिर रोजगार चाहिए",
+                ta: "சராசரி மதிப்பெண்கள் (40-60%) - விரைவாக வேலைவாய்ப்பு தரும் திறன் படிப்பு வேண்டும்",
+                kn: "ಸಾಧಾರಣ ಅಂಕಗಳು (40-60%) - ಕೌಶಲ್ಯಗಳೊಂದಿಗೆ ಬೇಗನೆ ಉದ್ಯೋಗ ಸಿಗಬೇಕು",
+                ml: "ശരാശരിക്കും താഴെ (40-60%) - വേഗത്തിൽ ജോലി ലഭിക്കുന്ന പ്രായോഗിക കോഴ്സുകൾ വേണം"
+              },
+              points: { iti: 3, cec: 3, polytechnic: 2, hec: 2 }
+            },
+            {
+              text: {
+                en: "Unsure / Confused - Want a flexible stream with maximum future options",
+                te: "స్పష్టత లేదు - భవిష్యత్తులో అనేక అవకాశాలు ఉండే సులభమైన స్ట్రీమ్ కావాలి",
+                hi: "तय नहीं कर पा रहा हूँ - ऐसा कोर्स चाहिए जिसमें आगे चलकर कई रास्ते खुले हों",
+                ta: "குழப்பமாக உள்ளது - பல வேலைவாய்ப்புகளுக்கு வழிகாட்டும் நெகிழ்வான படிப்பு வேண்டும்",
+                kn: "ಗೊಂದಲದಲ್ಲಿದ್ದೇನೆ - ಭವಿಷ್ಯದಲ್ಲಿ ಹಲವು ಆಯ್ಕೆಗಳಿರುವ ಕೋರ್ಸ್ ಬೇಕು",
+                ml: "തീരുമാനമായിട്ടില്ല - കൂടുതൽ അവസരങ്ങൾ തുറന്നുതരുന്ന സുരക്ഷിതമായ സ്ട്രീം വേണം"
+              },
+              points: { cec: 2, polytechnic: 2, hec: 2, mpc: 1 }
+            }
+          ]
+        }
+      ],
+
+      // 12th Level: 6 Questions
+      "12th": [
+        {
+          tag: { en: "12th Stream", te: "ఇంటర్ స్ట్రీమ్", hi: "12वीं का विषय", ta: "12ஆம் வகுப்பு பிரிவு", kn: "ಪಿಯುಸಿ ವಿಭಾಗ", ml: "പ്ലസ് ടു സ്ട്രീം" },
+          question: {
+            en: "Which stream did you study in Intermediate / 12th Class?",
+            te: "ఇంటర్మీడియట్ లో మీరు ఏ సబ్జెక్టుల గ్రూప్ చదివారు?",
+            hi: "आपने 12वीं (इंटरमीडिएट) में किस स्ट्रीम से पढ़ाई की है?",
+            ta: "12ஆம் வகுப்பில் நீங்கள் படித்த பிரிவு எது?",
+            kn: "ಪಿಯುಸಿ/12ನೇ ತರಗತಿಯಲ್ಲಿ ನೀವು ಓದಿದ ವಿಭಾಗ ಯಾವುದು?",
+            ml: "പ്ലസ് ടു വിൽ നിങ്ങൾ പഠിച്ച സ്ട്രീം ഏതാണ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "MPC (Maths, Physics, Chemistry)",
+                te: "MPC (గణితం, భౌతిక శాస్త్రం, రసాయన శాస్త్రం)",
+                hi: "MPC (गणित, भौतिकी, रसायन विज्ञान)",
+                ta: "MPC (கணிதம், இயற்பியல், வேதியியல்)",
+                kn: "MPC (ಗಣಿತ, ಭೌತಶಾಸ್ತ್ರ, ರಸಾಯನಶಾಸ್ತ್ರ)",
+                ml: "MPC (മാത്‌സ്, ഫിസിക്സ്, കെമിസ്ട്രി)"
+              },
+              points: { engineering: 3, defence: 2, bsc: 2, design: 1 }
+            },
+            {
+              text: {
+                en: "BiPC (Biology, Physics, Chemistry)",
+                te: "BiPC (జీవశాస్త్రం, భౌతిక శాస్త్రం, రసాయన శాస్త్రం)",
+                hi: "BiPC (जीव विज्ञान, भौतिकी, रसायन विज्ञान)",
+                ta: "BiPC (உயிரியல், இயற்பியல், வேதியியல்)",
+                kn: "BiPC (ಜೀವಶಾಸ್ತ್ರ, ಭೌತಶಾಸ್ತ್ರ, ರಸಾಯನಶಾಸ್ತ್ರ)",
+                ml: "BiPC (ബയോളജി, ഫിസിക്സ്, കെമിസ്ട്രി)"
+              },
+              points: { medicine: 3, pharmacy: 3, nursing: 3, agriculture: 3 }
+            },
+            {
+              text: {
+                en: "MEC or CEC (Commerce, Economics, Civics/Maths)",
+                te: "MEC లేదా CEC (కామర్స్, ఎకనామిక్స్, సివిక్స్/మేథ్స్)",
+                hi: "MEC या CEC (कॉमर्स, अर्थशास्त्र, नागरिक शास्त्र/गणित)",
+                ta: "MEC அல்லது CEC (வணிகவியல், பொருளியல்)",
+                kn: "MEC ಅಥವಾ CEC (ಕಾಮರ್ಸ್, ಅರ್ಥಶಾಸ್ತ್ರ, ಸಿವಿಕ್ಸ್/ಗಣಿತ)",
+                ml: "MEC അല്ലെങ്കിൽ CEC (കൊമേഴ്‌സ്, ഇക്കണോമിക്‌സ്)"
+              },
+              points: { bcom: 3, cacs: 3, law: 2, hotel_mgmt: 2 }
+            },
+            {
+              text: {
+                en: "HEC, Arts, Humanities, or Open/Vocational Stream",
+                te: "HEC, ఆర్ట్స్, హ్యుమానిటీస్ లేదా ఒకేషనల్ స్ట్రీమ్",
+                hi: "HEC, कला (आर्ट्स), मानविकी या वोकेशनल स्ट्रीम",
+                ta: "HEC, கலை (Arts), தொழிற்கல்வி பிரிவு",
+                kn: "HEC, ಕಲಾ ವಿಭಾಗ (Arts) ಅಥವಾ ವೃತ್ತಿಪರ ಕೋರ್ಸ್",
+                ml: "ഹ്യുമാനിറ്റീസ്, ആർട്സ് അല്ലെങ്കിൽ വൊക്കേഷണൽ"
+              },
+              points: { ba: 3, law: 3, teaching: 2, govt_prep: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Dream Profession", te: "లక్ష్య వృత్తి", hi: "सपनों का करियर", ta: "இலட்சியப் பணி", kn: "ಕನಸಿನ ವೃತ್ತಿ", ml: "ആഗ്രഹിക്കുന്ന കരിയർ" },
+          question: {
+            en: "Which of these professional roles sounds most exciting as a lifetime career?",
+            te: "వీటిలో ఏ వృత్తి మీకు జీవితకాల కెరీర్‌గా అత్యంత సంతృప్తినిస్తుంది?",
+            hi: "इनमें से कौन सा पेशा आपको जीवनभर के लिए सबसे रोमांचक लगता है?",
+            ta: "இவற்றில் எது உங்கள் வாழ்நாள் தொழிலாக இருக்க விரும்புகிறீர்கள்?",
+            kn: "ಇವುಗಳಲ್ಲಿ ಯಾವ ವೃತ್ತಿಯು ನಿಮ್ಮ ಜೀವನದ ಅತ್ಯುತ್ತಮ ವೃತ್ತಿಜೀವನವೆನಿಸುತ್ತದೆ?",
+            ml: "ഇതിൽ ഏത് പ്രൊഫഷനാണ് നിങ്ങളുടെ ജീവിതകാല കരിയറായി തിരഞ്ഞെടുക്കാൻ ആഗ്രഹിക്കുന്നത്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Software Developer, Cloud/AI Engineer or Tech Architect",
+                te: "సాఫ్ట్‌వేర్ ఇంజనీర్, క్లౌడ్/AI డెవలపర్ లేదా టెక్నాలజిస్ట్",
+                hi: "सॉफ्टवेयर इंजीनियर, क्लाउड/एआई डेवलपर या तकनीकी विशेषज्ञ",
+                ta: "மென்பொருள் பொறியாளர், ஏஐ தொழில்நுட்ப வல்லுநர்",
+                kn: "ಸಾಫ್ಟ್‌ವೇರ್ ಡೆವಲಪರ್, ಎಐ/ಕ್ಲೌಡ್ ಇಂಜಿನಿಯರ್",
+                ml: "സോഫ്റ്റ്‌വെയർ എൻജിനീയർ, ആർട്ടിഫിഷ്യൽ ഇന്റലിജൻസ് വിദഗ്ദ്ധൻ"
+              },
+              points: { engineering: 3, bsc: 2 }
+            },
+            {
+              text: {
+                en: "Doctor, Pharmacist, Nurse, Clinical Specialist or Agri Scientist",
+                te: "డాక్టర్, ఫార్మసిస్ట్, నర్సింగ్ స్పెషలిస్ట్ లేదా అగ్రికల్చర్ ఆఫీసర్",
+                hi: "डॉक्टर, फार्मासिस्ट, नर्स, क्लिनिकल विशेषज्ञ या कृषि वैज्ञानिक",
+                ta: "மருத்துவர், மருந்தாளுநர், செவிலியர் அல்லது வேளாண்மை அதிகாரி",
+                kn: "ವೈದ್ಯ, ಫಾರ್ಮಾಸಿಸ್ಟ್, ಶುಶ್ರೂಷಕ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನಿ",
+                ml: "ഡോക്ടർ, ഫാർമസിസ്റ്റ്, നഴ്സ് അല്ലെങ്കിൽ അഗ്രികൾച്ചർ ഓഫീസർ"
+              },
+              points: { medicine: 3, pharmacy: 3, nursing: 3, agriculture: 3 }
+            },
+            {
+              text: {
+                en: "Chartered Accountant (CA), Corporate Lawyer, Investment Banker",
+                te: "చార్టర్డ్ అకౌంటెంట్ (CA), కార్పొరేట్ లాయర్, ఇన్వెస్ట్‌మెంట్ బ్యాంకర్",
+                hi: "चार्टर्ड अकाउंटेंट (सीए), कॉर्पोरेट वकील, निवेश बैंकर",
+                ta: "சார்ட்டர்ட் அக்கவுண்டன்ட் (CA), நிறுவன வழக்கறிஞர், வங்கியாளர்",
+                kn: "ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್ (CA), ಕಾರ್ಪೊರೇಟ್ ವಕೀಲ, ಹೂಡಿಕೆ ಬ್ಯಾಂಕರ್",
+                ml: "ചാർട്ടേഡ് അക്കൗണ്ടന്റ് (CA), കോർപ്പറേറ്റ് വക്കീൽ, ഫിനാൻഷ്യൽ മാനേജർ"
+              },
+              points: { cacs: 3, law: 3, bcom: 2 }
+            },
+            {
+              text: {
+                en: "Defense Officer (Army/Navy/Air Force), Govt Officer or Designer",
+                te: "డిఫెన్స్ ఆఫీసర్ (NDA/త్రివిధ దళాలు), ప్రభుత్వ అధికారి లేదా డిజైనర్",
+                hi: "रक्षा अधिकारी (NDA/सेना), सरकारी अधिकारी या क्रिएटिव डिजाइनर",
+                ta: "பாதுகாப்புப் படை அதிகாரி (ராணுவம்/விமானம்), அரசு அதிகாரி",
+                kn: "ರಕ್ಷಣಾ ಪಡೆಗಳ ಅಧಿಕಾರಿ (NDA), ಸರ್ಕಾರಿ ಅಧಿಕಾರಿ ಅಥವಾ ಡಿಸೈನರ್",
+                ml: "ഡിഫൻസ് ഓഫീസർ (ആർമി/നേവി), ഗവൺമെന്റ് ഓഫീസർ അല്ലെങ്കിൽ ഡിസൈനർ"
+              },
+              points: { defence: 3, govt_prep: 3, design: 2, hotel_mgmt: 2 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Degree Duration", te: "కోర్సు వ్యవధి", hi: "कोर्स की अवधि", ta: "படிப்பு காலம்", kn: "ಕೋರ್ಸ್ ಅವಧಿ", ml: "പഠന കാലാവധി" },
+          question: {
+            en: "How many years are you willing to study before taking up full-time employment?",
+            te: "పూర్తి స్థాయి ఉద్యోగంలో చేరడానికి ముందు మీరు ఎన్ని సంవత్సరాలు చదవగలరు?",
+            hi: "पूर्णकालिक नौकरी शुरू करने से पहले आप कितने साल पढ़ाई करने को तैयार हैं?",
+            ta: "முழுநேர வேலைக்குச் செல்வதற்கு முன் எத்தனை ஆண்டுகள் படிக்கத் தயாராக உள்ளீர்கள்?",
+            kn: "ಪೂರ್ಣಾವಧಿ ಉದ್ಯೋಗ ಪಡೆಯುವ ಮೊದಲು ಎಷ್ಟು ವರ್ಷ ಓದಲು ಸಿದ್ಧರಿದ್ದೀರಿ?",
+            ml: "ജോലിയിൽ പ്രവേശിക്കുന്നതിന് മുൻപ് എത്ര വർഷം പഠിക്കാൻ നിങ്ങൾ തയ്യാറാണ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "4 to 5.5 years (Professional degree like B.Tech, MBBS, Law, CA)",
+                te: "4 నుండి 5.5 ఏళ్లు (B.Tech, MBBS, లా, CA వంటి ప్రొఫెషనల్ డిగ్రీలు)",
+                hi: "4 से 5.5 साल (बी.टेक, एमबीबीएस, लॉ, सीए जैसी पेशेवर डिग्री)",
+                ta: "4 முதல் 5.5 ஆண்டுகள் (B.Tech, MBBS, சட்டம், CA)",
+                kn: "4 ರಿಂದ 5.5 ವರ್ಷಗಳು (B.Tech, MBBS, ಕಾನೂನು, CA)",
+                ml: "4 മുതൽ 5.5 വർഷം വരെ (B.Tech, MBBS, നിയമം, CA)"
+              },
+              points: { engineering: 3, medicine: 3, law: 3, cacs: 3, agriculture: 2 }
+            },
+            {
+              text: {
+                en: "3 to 4 years (B.Sc, B.Com, BA, BHM, B.Des graduation)",
+                te: "3 నుండి 4 ఏళ్లు (B.Sc, B.Com, BA, BHM, B.Des గ్రాడ్యుయేషన్)",
+                hi: "3 से 4 साल (B.Sc, B.Com, BA, BHM, B.Des स्नातक डिग्री)",
+                ta: "3 முதல் 4 ஆண்டுகள் (B.Sc, B.Com, BA பட்டப்படிப்பு)",
+                kn: "3 ರಿಂದ 4 ವರ್ಷಗಳು (B.Sc, B.Com, BA ಪದವಿ)",
+                ml: "3 മുതൽ 4 വർഷം വരെ (B.Sc, B.Com, BA, ബിരുദം)"
+              },
+              points: { bsc: 3, bcom: 3, ba: 3, hotel_mgmt: 3, design: 2 }
+            },
+            {
+              text: {
+                en: "Immediate job pathway (Direct SSC CHSL, Railway, Agniveer exams)",
+                te: "తక్షణ ఉద్యోగ మార్గం (SSC CHSL, రైల్వే, అగ్నివీర్ పరీక్షలు)",
+                hi: "तुरंत नौकरी (एसएससी सीएचएसएल, रेलवे या अग्निवीर सीधी परीक्षा)",
+                ta: "உடனடி வேலைவாய்ப்பு (ரயில்வே, அக்னிவீர், அரசுப் பணிகள்)",
+                kn: "ತಕ್ಷಣದ ಉದ್ಯೋಗ (ರೈಲ್ವೆ, ಪೊಲೀಸ್ ಅಥವಾ ಅಗ್ನಿವೀರ್ ಪರೀಕ್ಷೆ)",
+                ml: "വേഗത്തിൽ ജോലി (റെയിൽവേ, അഗ്നിവീർ, സർക്കാർ പരീക്ഷകൾ)"
+              },
+              points: { govt_prep: 3, defence: 2 }
+            },
+            {
+              text: {
+                en: "4 years professional healthcare with guaranteed global jobs (B.Sc Nursing)",
+                te: "4 ఏళ్ల నర్సింగ్ & హెల్త్‌కేర్ - దేశవిదేశాల్లో 100% గ్యారెంటీ ఉద్యోగం",
+                hi: "4 साल का नर्सिंग कोर्स - भारत व विदेशों में 100% रोजगार गारंटी",
+                ta: "4 ஆண்டு நர்சிங் படிப்பு - உள்நாடு மற்றும் வெளிநாட்டில் உடனடி வேலை",
+                kn: "4 ವರ್ಷಗಳ ನರ್ಸಿಂಗ್ ಕೋರ್ಸ್ - ತಕ್ಷಣದ ಉದ್ಯೋಗ ಖಾತರಿ",
+                ml: "4 വർഷത്തെ നഴ്സിംഗ് പഠനം - വിദേശത്തും നാട്ടിലും ഉറപ്പുള്ള ജോലി"
+              },
+              points: { nursing: 3, pharmacy: 2 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Entrance Competition", te: "ప్రవేశ పరీక్షల పోటీ", hi: "प्रतियोगिता का स्तर", ta: "நுழைவுத் தேர்வு போட்டி", kn: "ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆ", ml: "എൻട്രൻസ് മത്സരം" },
+          question: {
+            en: "How do you feel about high-stakes national entrance exams (JEE / NEET / CLAT)?",
+            te: "కఠినమైన జాతీయ ప్రవేశ పరీక్షలు (JEE / NEET / CLAT) రాయడంపై మీ అభిప్రాయం?",
+            hi: "राष्ट्रीय स्तर की कठिन प्रवेश परीक्षाओं (JEE / NEET / CLAT) के प्रति आपका क्या रुख है?",
+            ta: "தேசிய அளவிலான நுழைவுத் தேர்வுகள் (JEE / NEET / CLAT) பற்றி நீங்கள் என்ன நினைக்கிறீர்கள்?",
+            kn: "ಕಠಿಣ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳ (JEE / NEET / CLAT) ಬಗ್ಗೆ ನಿಮ್ಮ ನಿಲುವೇನು?",
+            ml: "കടുത്ത മത്സരമുള്ള പ്രവേശന പരീക്ഷകളെക്കുറിച്ച് (JEE / NEET / CLAT) നിങ്ങളുടെ നിലപാട്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Ready to study 8+ hours daily to crack top national ranks",
+                te: "టాప్ ర్యాంక్ కోసం రోజుకు 8+ గంటలు తీవ్రంగా శ్రమించడానికి సిద్ధం",
+                hi: "शीर्ष रैंक के लिए रोजाना 8+ घंटे कड़ी मेहनत करने को पूरी तरह तैयार",
+                ta: "சிறந்த தரவரிசை பெற தினமும் 8+ மணிநேரம் படிக்கத் தயார்",
+                kn: "ಉತ್ತಮ ಶ್ರೇಣಿಗಾಗಿ ಪ್ರತಿದಿನ 8+ ಗಂಟೆಗಳ ಕಾಲ ಓದಲು ಸಿದ್ಧ",
+                ml: "മികച്ച റാങ്കിനായി ദിവസവും 8 മണിക്കൂറിലധികം പഠിക്കാൻ തയ്യാറാണ്"
+              },
+              points: { engineering: 3, medicine: 3, law: 2, defence: 2 }
+            },
+            {
+              text: {
+                en: "Prefer state-level exams with balanced competition (State CETs)",
+                te: "రాష్ట్ర స్థాయి పరీక్షలు (EAPCET/KCET/MHT-CET) రాయడానికి ప్రాధాన్యత ఇస్తాను",
+                hi: "राज्य स्तरीय परीक्षाओं (State CETs) में संतुलित तैयारी पसंद है",
+                ta: "மாநில அளவிலான தேர்வுகளுக்கு (State CET) முன்னுரிமை அளிக்கிறேன்",
+                kn: "ರಾಜ್ಯ ಮಟ್ಟದ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳನ್ನು (State CETs) ಆದ್ಯತೆ ನೀಡುತ್ತೇನೆ",
+                ml: "സംസ്ഥാന തല പ്രവേശന പരീക്ഷകൾക്കാണ് (State CET) കൂടുതൽ താല്പര്യം"
+              },
+              points: { pharmacy: 3, agriculture: 3, nursing: 2, engineering: 2 }
+            },
+            {
+              text: {
+                en: "Prefer merit-based direct degree college admissions without exam stress",
+                te: "పరీక్షల ఒత్తిడి లేకుండా ఇంటర్ మార్కుల మెరిట్ ఆధారంగా డిగ్రీలో చేరాలనుంది",
+                hi: "प्रवेश परीक्षा के तनाव के बिना 12वीं के अंकों के आधार पर डिग्री लेना चाहता हूँ",
+                ta: "தேர்வு அழுத்தமின்றி 12ஆம் வகுப்பு மதிப்பெண் அடிப்படையில் கல்லூரி சேர விருப்பம்",
+                kn: "ಪರೀಕ್ಷಾ ಒತ್ತಡವಿಲ್ಲದೆ ಅಂಕಗಳ ಆಧಾರದ ಮೇಲೆ ನೇರ ಪ್ರವೇಶ ಪಡೆಯಲು ಇಷ್ಟ",
+                ml: "എൻട്രൻസ് ടെൻഷനില്ലാതെ പ്ലസ് ടു മാർക്കിന്റെ അടിസ്ഥാനത്തിൽ അഡ്മിഷൻ മതി"
+              },
+              points: { bsc: 3, bcom: 3, ba: 3, hotel_mgmt: 2, teaching: 2 }
+            },
+            {
+              text: {
+                en: "Want affordable self-study professional certifications (CA / CS)",
+                te: "కాలేజీ ఫీజులు లేకుండా స్వయం అధ్యయనంతో CA/CS వంటి సర్టిఫికేషన్లు కావాలి",
+                hi: "कॉलेज फीस के बिना स्वाध्याय से प्रतिष्ठित CA/CS जैसे कोर्स करना चाहता हूँ",
+                ta: "கல்லூரி செல்லாமல் சுயமாக படித்து CA/CS முடிக்க விருப்பம்",
+                kn: "ಕಾಲೇಜು ಶುಲ್ಕವಿಲ್ಲದೆ ಸ್ವಯಂ ಅಧ್ಯಯನದ ಮೂಲಕ CA/CS ಪರೀಕ್ಷೆ ಬರೆಯಲು ಇಷ್ಟ",
+                ml: "കോളേജ് ഫീസില്ലാതെ സ്വന്തമായി പഠിച്ച് സിഎ (CA) പരീക്ഷ പാസാകാൻ ആഗ്രഹം"
+              },
+              points: { cacs: 3, bcom: 2 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Superpower Strength", te: "సహజ ప్రతిభ", hi: "प्राकृतिक क्षमता", ta: "தனித்திறமை", kn: "ನೈಸರ್ಗಿಕ ಸಾಮರ್ಥ್ಯ", ml: "സ്വാഭാവിക കഴിവ്" },
+          question: {
+            en: "Which skill best represents your natural personality strength?",
+            te: "మీ వ్యక్తిత్వంలో అత్యంత సహజమైన బలం ఏది?",
+            hi: "आपकी किस प्रतिभा या खूबी को आपके दोस्त और शिक्षक सबसे ज्यादा सराहते हैं?",
+            ta: "உங்கள் இயல்பான பலம் மற்றும் தனித்திறன் எது?",
+            kn: "ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ನೈಸರ್ಗಿಕ ಕೌಶಲ್ಯ ಯಾವುದು?",
+            ml: "നിങ്ങളുടെ സ്വാഭാവികമായ ഏറ്റവും വലിയ കഴിവ് എന്താണ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Logical problem-solving, numbers, algorithms or gadget debugging",
+                te: "లాజికల్ ఆలోచన, లెక్కలు, కోడింగ్ లేదా గాడ్జెట్ల ట్రబుల్ షూటింగ్",
+                hi: "तार्किक सोच, गणित, कोडिंग या तकनीकी समस्याओं को सुलझाना",
+                ta: "தர்க்கரீதியான சிந்தனை, கணினிக் குறியீட்டு முறை அல்லது தொழில்நுட்பம்",
+                kn: "ತಾರ್ಕಿಕ ಆಲೋಚನೆ, ಗಣಿತ, ಕೋಡಿಂಗ್ ಅಥವಾ ತಾಂತ್ರಿಕ ಆಸಕ್ತಿ",
+                ml: "ലോജിക്കൽ ചിന്ത, കണക്കുകൾ, കോഡിങ് അല്ലെങ്കിൽ ടെക്നോളജി"
+              },
+              points: { engineering: 3, bsc: 2, cacs: 2 }
+            },
+            {
+              text: {
+                en: "Empathy, patience, biological interest and caring for patients",
+                te: "రోగులను చూసుకోవడం, దయ, ఓపిక మరియు జీవశాస్త్ర అవగాహన",
+                hi: "सहानुभूति, धैर्य, बीमारों की सेवा और जीव विज्ञान में गहरी रुचि",
+                ta: "கருணை, பொறுமை மற்றும் நோயாளிகளுக்கு உதவும் பண்பு",
+                kn: "ಸಹಾನುಭೂತಿ, ರೋಗಿಗಳ ಆರೈಕೆ ಮತ್ತು ಜೀವಶಾಸ್ತ್ರದ ಆಸಕ್ತಿ",
+                ml: "രോഗികളെ ശുശ്രൂഷിക്കാനുള്ള മനസ്സ്, ക്ഷമ, ബയോളജി താല്പര്യം"
+              },
+              points: { medicine: 3, nursing: 3, pharmacy: 2 }
+            },
+            {
+              text: {
+                en: "Public speaking, debating, arguments, legal principles or leadership",
+                te: "ఉపన్యాసం, వాదనలు, న్యాయ సూత్రాలు, నాయకత్వ లక్షణాలు",
+                hi: "भाषण कला, वाद-विवाद, कानून के नियम और नेतृत्व क्षमता",
+                ta: "மேடைப் பேச்சு, வாதாடும் திறன், சட்டம் மற்றும் தலைமைத்துவம்",
+                kn: "ಭಾಷಣ ಕಲೆ, ವಾದ ಮಾಡುವ ಸಾಮರ್ಥ್ಯ, ಕಾನೂನು ಮತ್ತು ನಾಯಕತ್ವ",
+                ml: "സംസാരശേഷി, വാദിക്കാനുള്ള കഴിവ്, ലീഡർഷിപ്പ്, നിയമ താല്പര്യം"
+              },
+              points: { law: 3, ba: 2, teaching: 2 }
+            },
+            {
+              text: {
+                en: "Creativity, sketching, fashion, culinary cooking or hospitality",
+                te: "సృజనాత్మకత, డ్రాయింగ్, డిజైన్, వంటకాలు లేదా ఆతిథ్య రంగం",
+                hi: "रचनात्मकता, स्केचिंग, फैशन, कुकिंग या हॉस्पिटैलिटी",
+                ta: "படைப்பாற்றல், வரைதல், ஃபேஷன் அல்லது விருந்தோம்பல்",
+                kn: "ಸೃಜನಶೀಲತೆ, ಚಿತ್ರಕಲೆ, ಫ್ಯಾಷನ್ ಅಥವಾ ಅತಿಥಿ ಸತ್ಕಾರ",
+                ml: "ക്രിയേറ്റിവിറ്റി, ഡ്രോയിങ്, ഫാഷൻ, പാചകം അല്ലെങ്കിൽ ഹോസ്പിറ്റാലിറ്റി"
+              },
+              points: { design: 3, hotel_mgmt: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Career Priority", te: "కెరీర్ ప్రాధాన్యత", hi: "करियर की प्राथमिकता", ta: "தொழில் முன்னுரிமை", kn: "ವೃತ್ತಿ ಆದ್ಯತೆ", ml: "കരിയറിലെ മുൻഗണന" },
+          question: {
+            en: "What is your highest priority when picking your graduation course?",
+            te: "డిగ్రీ కోర్సును ఎంచుకోవడంలో మీ అత్యంత ముఖ్యమైన ప్రాధాన్యత ఏమిటి?",
+            hi: "ग्रेजुएशन कोर्स चुनते समय आपकी सबसे बड़ी प्राथमिकता क्या है?",
+            ta: "பட்டப்படிப்பைத் தேர்ந்தெடுப்பதில் உங்கள் முதன்மையான குறிக்கோள் எது?",
+            kn: "ಪದವಿ ಕೋರ್ಸ್ ಆಯ್ಕೆಮಾಡುವಾಗ ನಿಮ್ಮ ಮುಖ್ಯ ಆದ್ಯತೆ ಯಾವುದು?",
+            ml: "ഒരു ഡിഗ്രി കോഴ്സ് തിരഞ്ഞെടുക്കുമ്പോൾ നിങ്ങളുടെ ഏറ്റവും പ്രധാന മുൻഗണന എന്താണ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "High starting salary in private corporate IT or multinational firms",
+                te: "IT లేదా బహుళజాతి కంపెనీల్లో అధిక ప్రారంభ జీతం",
+                hi: "आईटी या बहुराष्ट्रीय कंपनियों में उच्च शुरुआती वेतन",
+                ta: "கார்ப்பரேட் ஐடி நிறுவனங்களில் அதிக ஆரம்ப சம்பளம்",
+                kn: "ಐಟಿ ಕಂಪನಿಗಳಲ್ಲಿ ಹೆಚ್ಚಿನ ಆರಂಭಿಕ ಸಂಬಳ",
+                ml: "ഐടി അല്ലെങ്കിൽ മൾട്ടിനാഷണൽ കമ്പനികളിൽ ഉയർന്ന ശമ്പളം"
+              },
+              points: { engineering: 3, bsc: 2, cacs: 2 }
+            },
+            {
+              text: {
+                en: "Lifelong respect, noble service and healthcare security",
+                te: "జీవితాంతం గౌరవం, సేవా భావం మరియు ఆరోగ్య రంగ భద్రత",
+                hi: "आजीवन सामाजिक सम्मान, सेवा भावना और मेडिकल क्षेत्र की सुरक्षा",
+                ta: "வாழ்நாள் முழுவதும் சமூக மரியாதை மற்றும் மருத்துவ சேவை",
+                kn: "ಸಮಾಜದಲ್ಲಿ ಗೌರವ ಮತ್ತು ವೈದ್ಯಕೀಯ ಕ್ಷೇತ್ರದ ಭದ್ರತೆ",
+                ml: "സമൂഹത്തിൽ ആദരവ്, സേവന മനോഭാവം, ആരോഗ്യ രംഗത്തെ സുരക്ഷിതത്വം"
+              },
+              points: { medicine: 3, nursing: 3, agriculture: 2 }
+            },
+            {
+              text: {
+                en: "Uniform pride, serving the country, or permanent government job stability",
+                te: "యూనిఫాం గౌరవం, దేశసేవ లేదా ప్రభుత్వ ఉద్యోగంలో స్థిరత్వం",
+                hi: "वर्दी का गौरव, देश सेवा या स्थायी सरकारी नौकरी की सुरक्षा",
+                ta: "சீருடை கம்பீரம், தேச சேவை அல்லது நிரந்தர அரசுப் பணி",
+                kn: "ಗಣವೇಶದ ಹೆಮ್ಮೆ, ದೇಶ ಸೇವೆ ಅಥವಾ ಕಾಯಂ ಸರ್ಕಾರಿ ಉದ್ಯೋಗ",
+                ml: "യൂണിഫോം ധരിക്കാനുള്ള അഭിമാനം, രാജ്യസേവനം, സ്ഥിരമായ സർക്കാർ ജോലി"
+              },
+              points: { defence: 3, govt_prep: 3, law: 2 }
+            },
+            {
+              text: {
+                en: "Opportunity to travel the world, express creativity, or work abroad",
+                te: "ప్రపంచాన్ని పర్యటించే అవకాశం, సృజనాత్మకత లేదా విదేశీ ఉద్యోగం",
+                hi: "दुनिया घूमने का अवसर, रचनात्मक काम या विदेशों में नौकरी",
+                ta: "உலகம் சுற்றும் வாய்ப்பு, படைப்பாற்றல் அல்லது வெளிநாட்டு வேலை",
+                kn: "ಪ್ರಪಂಚವನ್ನು ಸುತ್ತುವ ಅವಕಾಶ ಅಥವಾ ಸೃಜನಶೀಲ ಕೆಲಸ",
+                ml: "ലോകം ചുറ്റാനുള്ള അവസരം, സർഗ്ഗാത്മകത അല്ലെങ്കിൽ വിദേശ ജോലി"
+              },
+              points: { hotel_mgmt: 3, design: 3, nursing: 2 }
+            }
+          ]
+        }
+      ],
+
+      // Diploma Level: 6 Questions
+      "diploma": [
+        {
+          tag: { en: "Next Step Goal", te: "తదుపరి లక్ష్యం", hi: "डिप्लोमा के बाद लक्ष्य", ta: "அடுத்த கட்ட இலக்கு", kn: "ಮುಂದಿನ ಗುರಿ", ml: "അടുത്ത ലക്ഷ്യം" },
+          question: {
+            en: "What is your main ambition after completing your Polytechnic Diploma?",
+            te: "పాలిటెక్నిక్ డిప్లొమా పూర్తి చేసిన తర్వాత మీ ముఖ్యమైన లక్ష్యం ఏమిటి?",
+            hi: "पॉलिटेक्निक डिप्लोमा के बाद आपका मुख्य उद्देश्य क्या है?",
+            ta: "பாலிடெக்னிக் டிப்ளமோவிற்குப் பிறகு உங்கள் முதன்மையான இலக்கு எது?",
+            kn: "ಪಾಲಿಟೆಕ್ನಿಕ್ ಡಿಪ್ಲೊಮಾ ನಂತರ ನಿಮ್ಮ ಮುಖ್ಯ ಗುರಿ ಏನು?",
+            ml: "പോളിടെക്നിക് ഡിപ്ലോമയ്ക്ക് ശേഷം നിങ്ങളുടെ പ്രധാന ലക്ഷ്യം എന്താണ്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Complete full B.Tech Engineering degree through ECET Lateral Entry",
+                te: "ECET లేటరల్ ఎంట్రీ ద్వారా ఇంజనీరింగ్ (B.Tech) పూర్తి చేయాలి",
+                hi: "लेटरल एंट्री (ECET) के माध्यम से पूर्ण बी.टेक डिग्री हासिल करना",
+                ta: "ECET மூலம் நேரடியாக 2ஆம் ஆண்டு B.Tech படிக்க வேண்டும்",
+                kn: "ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ (ECET) ಮೂಲಕ B.Tech ಪದವಿ ಮುಗಿಸಬೇಕು",
+                ml: "ലാറ്ററൽ എൻട്രി വഴി B.Tech ഡിഗ്രി പൂർത്തിയാക്കുക"
+              },
+              points: { lateral_entry: 3 }
+            },
+            {
+              text: {
+                en: "Secure a permanent Govt Junior Engineer (JE) post or PSU job",
+                te: "రైల్వేలు లేదా ప్రభుత్వంలో శాశ్వత జూనియర్ ఇంజనీర్ (JE) ఉద్యోగం సాధించాలి",
+                hi: "रेलवे या सरकार में स्थायी जूनियर इंजीनियर (JE) या PSU की नौकरी पाना",
+                ta: "ரயில்வே அல்லது அரசில் நிரந்தர ஜூனியர் இன்ஜினியர் பணி பெற வேண்டும்",
+                kn: "ರೈಲ್ವೆ ಅಥವಾ ಸರ್ಕಾರದಲ್ಲಿ ಕಾಯಂ ಜೂನಿಯರ್ ಇಂಜಿನಿಯರ್ ಉದ್ಯೋಗ ಪಡೆಯುವುದು",
+                ml: "റെയിൽവേയിലോ സർക്കാരിലോ ജൂനിയർ എൻജിനീയർ ജോലി നേടുക"
+              },
+              points: { direct_jobs: 3 }
+            },
+            {
+              text: {
+                en: "Upgrade with high-paying specialized software/automation skills (CAD/PLC)",
+                te: "అధిక జీతం వచ్చే ఆధునిక నైపుణ్య కోర్సులు (CAD, PLC, Full Stack) నేర్చుకోవాలి",
+                hi: "उच्च वेतन वाले आधुनिक कौशल (CAD, PLC, सॉफ्टवेयर) सीखकर नौकरी पाना",
+                ta: "அதிக சம்பளம் தரும் திறன் படிப்புகளை (CAD/PLC/Coding) கற்க வேண்டும்",
+                kn: "ಹೆಚ್ಚು ಸಂಬಳ ನೀಡುವ ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯಗಳನ್ನು ಕಲಿಯುವುದು",
+                ml: "നല്ല ശമ്പളമുള്ള അത്യാധുനിക കോഴ്സുകൾ (CAD/PLC/കോഡിങ്) പഠിക്കുക"
+              },
+              points: { skill_courses: 3 }
+            },
+            {
+              text: {
+                en: "Start my own contracting firm, workshop, or technical agency",
+                te: "సొంత కాంట్రాక్టింగ్ సంస్థ, వర్క్‌షాప్ లేదా వ్యాపారం ప్రారంభించాలి",
+                hi: "अपना खुद का ठेकेदारी का काम, वर्कशॉप या तकनीकी व्यवसाय शुरू करना",
+                ta: "சொந்தமாக காண்ட்ராக்ட் நிறுவனம் அல்லது பணிமனை தொடங்க வேண்டும்",
+                kn: "ಸ್ವಂತ ಕಾಂಟ್ರಾಕ್ಟ್, ವರ್ಕ್‌ಶಾಪ್ ಅಥವಾ ವ್ಯವಹಾರ ಪ್ರಾರಂಭಿಸುವುದು",
+                ml: "സ്വന്തമായി കോൺട്രാക്റ്റിങ് സ്ഥാപനമോ ബിസിനസ്സോ ആരംഭിക്കുക"
+              },
+              points: { self_employment: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Higher Studies Appetite", te: "పైచదువుల ఆసక్తి", hi: "आगे की पढ़ाई", ta: "மேற்படிப்பு ஆர்வம்", kn: "ಉನ್ನತ ಶಿಕ್ಷಣ", ml: "തുടർപഠനം" },
+          question: {
+            en: "How do you feel about studying for 3 more years in an engineering college?",
+            te: "ఇంజనీరింగ్ కాలేజీలో మరో 3 ఏళ్లు చదువుకోవడానికి మీ సంసిద్ధత ఎలా ఉంది?",
+            hi: "इंजीनियरिंग कॉलेज में 3 और साल पढ़ाई करने के बारे में आपकी क्या राय है?",
+            ta: "இன்ஜினியரிங் கல்லூரியில் மேலும் 3 ஆண்டுகள் படிக்க நீங்கள் தயாரா?",
+            kn: "ಇಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜಿನಲ್ಲಿ ಇನ್ನೂ 3 ವರ್ಷ ಓದಲು ನೀವು ಸಿದ್ಧರಿದ್ದೀರಾ?",
+            ml: "എൻജിനീയറിങ് കോളേജിൽ 3 വർഷം കൂടി പഠിക്കാൻ നിങ്ങൾ തയ്യാറാണോ?"
+          },
+          options: [
+            {
+              text: {
+                en: "Very excited! A B.Tech degree opens top software & PSU executive gates",
+                te: "చాలా ఆసక్తిగా ఉన్నాను! B.Tech ఉంటే సాఫ్ట్‌వేర్ మరియు పెద్ద కంపెనీలలో అవకాశాలు వస్తాయి",
+                hi: "बहुत उत्साहित हूँ! बी.टेक डिग्री से सॉफ्टवेयर और बड़ी कंपनियों के रास्ते खुलते हैं",
+                ta: "மிகவும் விருப்பம்! B.Tech பட்டம் பெரிய ஐடி நிறுவனங்களுக்கு வழிகாட்டுகிறது",
+                kn: "ತುಂಬಾ ಉತ್ಸುಕನಾಗಿದ್ದೇನೆ! ಬಿ.ಟೆಕ್ ಪದವಿ ದೊಡ್ಡ ಉದ್ಯೋಗಾವಕಾಶ ನೀಡುತ್ತದೆ",
+                ml: "വളരെ താല്പര്യമുണ്ട്! ബി.ടെക് ഉണ്ടെങ്കിൽ കൂടുതൽ അവസരങ്ങൾ ലഭിക്കും"
+              },
+              points: { lateral_entry: 3 }
+            },
+            {
+              text: {
+                en: "Prefer working full-time while earning an online or evening degree",
+                te: "ఉద్యోగం చేస్తూనే ఈవెనింగ్ లేదా ఆన్‌లైన్ ద్వారా డిగ్రీ పూర్తి చేయాలనుంది",
+                hi: "नौकरी करते हुए शाम की कक्षा या ऑनलाइन माध्यम से डिग्री लेना पसंद करूँगा",
+                ta: "வேலை பார்த்துக் கொண்டே மாலை நேர அல்லது ஆன்லைன் பட்டம் பெற விருப்பம்",
+                kn: "ಉದ್ಯೋಗ ಮಾಡುತ್ತಲೇ ಆನ್‌ಲೈನ್ ಅಥವಾ ಸಂಜೆ ಕಾಲೇಜಿನ ಪದವಿ ಪಡೆಯಲು ಇಷ್ಟ",
+                ml: "ജോലി ചെയ്തുകൊണ്ട് ഓൺലൈനായോ ഈവനിംഗ് കോളേജിലോ ഡിഗ്രി നേടണം"
+              },
+              points: { higher_studies: 3 }
+            },
+            {
+              text: {
+                en: "No more conventional theory exams; I want immediate industry income",
+                te: "ఇక పరీక్షలు వద్దు; వెంటనే పరిశ్రమలో ఉద్యోగం సంపాదించి సంపాదించాలి",
+                hi: "अब और थ्योरी परीक्षाएं नहीं; मुझे तुरंत उद्योग में काम करके कमाना है",
+                ta: "இனி தியரி தேர்வுகள் வேண்டாம்; உடனே தொழிற்சாலை வேலைக்குச் செல்ல வேண்டும்",
+                kn: "ಇನ್ನು ಥಿಯರಿ ಪರೀಕ್ಷೆ ಬೇಡ; ತಕ್ಷಣ ಉದ್ಯಮದಲ್ಲಿ ಕೆಲಸ ಮಾಡಿ ಗಳಿಸಬೇಕು",
+                ml: "ഇനി പരീക്ഷകൾ വേണ്ട; ഉടൻ തന്നെ വ്യവസായത്തിൽ ജോലി നേടി സമ്പാദിക്കണം"
+              },
+              points: { direct_jobs: 3, skill_courses: 2 }
+            },
+            {
+              text: {
+                en: "Want practical business skills to handle clients, quotations & licenses",
+                te: "క్లయింట్లు, బిల్లింగ్ మరియు లైసెన్సులు నిర్వహించే వ్యాపార నైపుణ్యాలు కావాలి",
+                hi: "व्यापारिक कौशल, क्लाइंट डीलिंग और ठेकेदारी के लाइसेंस में रुचि है",
+                ta: "வாடிக்கையாளர் மேலாண்மை மற்றும் ஒப்பந்தப் பணிகளில் ஆர்வம்",
+                kn: "ಗ್ರಾಹಕರು, ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಲೈಸೆನ್ಸ್ ನಿರ್ವಹಿಸುವ ವ್ಯಾಪಾರ ಕೌಶಲ್ಯ ಬೇಕು",
+                ml: "ക്ലയന്റ്സ്, കൊട്ടേഷൻ, കോൺട്രാക്റ്റ് ലൈസൻസ് തുടങ്ങിയ ബിസിനസ്സ് കഴിവുകൾ വേണം"
+              },
+              points: { self_employment: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Financial Situation", te: "ఆర్థిక పరిస్థితి", hi: "आर्थिक स्थिति", ta: "குடும்ப சூழல்", kn: "ಆರ್ಥಿಕ ಸ್ಥಿತಿ", ml: "സാമ്പത്തിക സാഹചര്യം" },
+          question: {
+            en: "What is your family financial situation regarding further studies?",
+            te: "పైచదువుల విషయంలో మీ కుటుంబ ఆర్థిక పరిస్థితులు ఎలా ఉన్నాయి?",
+            hi: "आगे की पढ़ाई को लेकर आपके परिवार की वित्तीय स्थिति कैसी है?",
+            ta: "மேற்படிப்பை தொடர உங்கள் குடும்பத்தின் நிதிநிலைமை எப்படி உள்ளது?",
+            kn: "ಮುಂದಿನ ವಿದ್ಯಾಭ್ಯಾಸಕ್ಕೆ ನಿಮ್ಮ ಕುಟುಂಬದ ಆರ್ಥಿಕ ಸ್ಥಿತಿ ಹೇಗಿದೆ?",
+            ml: "തുടർപഠനത്തിനായുള്ള നിങ്ങളുടെ കുടുംബത്തിന്റെ സാമ്പത്തിക സാഹചര്യം എങ്ങനെ?"
+          },
+          options: [
+            {
+              text: {
+                en: "Family can comfortably sponsor 3 more years of engineering college fees",
+                te: "ఇంకో 3 ఏళ్లు కాలేజీ ఫీజులను నా కుటుంబం సులభంగా భరించగలదు",
+                hi: "परिवार अगले 3 साल कॉलेज की फीस आसानी से वहन कर सकता है",
+                ta: "அடுத்த 3 ஆண்டுகளுக்கு குடும்பத்தால் கல்லூரி கட்டணத்தை செலுத்த முடியும்",
+                kn: "ಮುಂದಿನ 3 ವರ್ಷಗಳ ಕಾಲೇಜು ಶುಲ್ಕವನ್ನು ಕುಟುಂಬ ಭರಿಸಬಲ್ಲದು",
+                ml: "കുടുംബത്തിന് അടുത്ത 3 വർഷത്തെ ഫീസ് താങ്ങാൻ സാധിക്കും"
+              },
+              points: { lateral_entry: 3 }
+            },
+            {
+              text: {
+                en: "Need to start earning immediately to support household expenses",
+                te: "ఇంటి ఖర్చుల కోసం నేను వెంటనే ఉద్యోగం చేసి డబ్బు సంపాదించాలి",
+                hi: "घर के खर्चों में मदद के लिए मुझे तुरंत कमाना शुरू करना जरूरी है",
+                ta: "குடும்ப செலவுகளுக்கு உதவ நான் உடனடியாக சம்பாதிக்க வேண்டும்",
+                kn: "ಮನೆಯ ಖರ್ಚಿಗೆ ನೆರವಾಗಲು ತಕ್ಷಣವೇ ದುಡಿಯಲು ಪ್ರಾರಂಭಿಸಬೇಕು",
+                ml: "വീട്ടുചെലവുകൾക്കായി ഉടൻ തന്നെ ജോലി ചെയ്ത് പണം കണ്ടെത്തണം"
+              },
+              points: { direct_jobs: 3, self_employment: 2 }
+            },
+            {
+              text: {
+                en: "Can invest modest ₹15k - ₹25k in a quick 4-month job certification",
+                te: "4 నెలల ఉద్యోగ నైపుణ్య కోర్సు కోసం ₹15k - ₹25k వరకు ఖర్చు చేయగలను",
+                hi: "4 महीने के रोजगारोन्मुखी कोर्स के लिए ₹15k - ₹25k खर्च कर सकता हूँ",
+                ta: "4 மாத வேலைவாய்ப்பு பயிற்சிக்காக ₹15k - ₹25k வரை முதலீடு செய்ய முடியும்",
+                kn: "4 ತಿಂಗಳ ಉದ್ಯೋಗ ಕೌಶಲ್ಯ ತರಬೇತಿಗೆ ₹15k - ₹25k ಖರ್ಚು ಮಾಡಬಲ್ಲೆ",
+                ml: "4 മാസത്തെ തൊഴിൽ കോഴ്സിനായി ₹15k - ₹25k വരെ ചെലവഴിക്കാൻ തയ്യാറാണ്"
+              },
+              points: { skill_courses: 3 }
+            },
+            {
+              text: {
+                en: "Can apply for government Mudra / PMEGP loan to start a technical shop",
+                te: "ప్రభుత్వ ముద్రా లేదా PMEGP లోన్ ద్వారా వ్యాపారం లేదా వర్క్‌షాప్ పెట్టగలను",
+                hi: "मुद्रा या पीएमईजीपी योजना से लोन लेकर अपना व्यवसाय शुरू कर सकता हूँ",
+                ta: "அரசு கடன் பெற்று சொந்தமாக பணிமனை அல்லது தொழில் தொடங்கலாம்",
+                kn: "ಮುದ್ರಾ ಅಥವಾ ಸರ್ಕಾರಿ ಸಾಲದ ಮೂಲಕ ಸ್ವಂತ ವ್ಯವಹಾರ ಆರಂಭಿಸಬಹುದು",
+                ml: "മുദ്ര ലോൺ വഴി സ്വന്തമായി വർക്ക്ഷോപ്പോ ബിസിനസ്സോ തുടങ്ങാം"
+              },
+              points: { self_employment: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Competitive Exam Willingness", te: "పోటీ పరీక్షల సంసిద్ధత", hi: "प्रतियोगी परीक्षा तैयारी", ta: "போட்டித் தேர்வு தயார்நிலை", kn: "ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆ", ml: "പരീക്ഷ എഴുതാനുള്ള താല്പര്യം" },
+          question: {
+            en: "Are you ready to prepare for competitive tests like ECET / LEET or Railway JE?",
+            te: "మీరు ECET లేదా రైల్వే జూనియర్ ఇంజనీర్ వంటి పోటీ పరీక్షలకు సిద్ధపడుతున్నారా?",
+            hi: "क्या आप ECET / LEET या रेलवे JE जैसी प्रतियोगी परीक्षाओं की तैयारी के लिए तैयार हैं?",
+            ta: "ECET அல்லது ரயில்வே JE போன்ற போட்டித் தேர்வுகளுக்கு தயாராக உள்ளீர்களா?",
+            kn: "ನೀವು ECET ಅಥವಾ ರೈಲ್ವೆ JE ನಂತಹ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗೆ ಸಿದ್ಧರಿದ್ದೀರಾ?",
+            ml: "നിങ്ങൾ ECET അല്ലെങ്കിൽ റയിൽവേ JE പരീക്ഷകൾക്ക് തയ്യാറെടുക്കാൻ ഒരുക്കമാണോ?"
+          },
+          options: [
+            {
+              text: {
+                en: "Yes, I am actively preparing engineering maths and technical subjects for ECET",
+                te: "అవును, ECET ర్యాంక్ కోసం ఇంజనీరింగ్ లెక్కలు, కోర్ సబ్జెక్టులు చదువుతున్నాను",
+                hi: "हाँ, मैं ECET में अच्छी रैंक के लिए इंजीनियरिंग गणित और तकनीकी विषय पढ़ रहा हूँ",
+                ta: "ஆம், ECET தரவரிசைக்காக பொறியியல் கணிதம் படித்து வருகிறேன்",
+                kn: "ಹೌದು, ECET ಶ್ರೇಣಿಗಾಗಿ ಇಂಜಿನಿಯರಿಂಗ್ ಗಣಿತ ಓದುತ್ತಿದ್ದೇನೆ",
+                ml: "അതെ, ECET പരീക്ഷയ്ക്കായി എൻജിനീയറിങ് മാത്‌സും തിയറിയും പഠിക്കുന്നുണ്ട്"
+              },
+              points: { lateral_entry: 3 }
+            },
+            {
+              text: {
+                en: "Yes, I want to crack Railway RRB JE or State Electricity Board exams",
+                te: "అవును, రైల్వే JE లేదా ట్రాన్స్‌కో/జెన్‌కో విద్యుత్ బోర్డు ఉద్యోగ పరీక్ష రాయాలనుంది",
+                hi: "हाँ, मैं रेलवे जेई या बिजली बोर्ड की सरकारी नौकरी की परीक्षा निकालना चाहता हूँ",
+                ta: "ஆம், ரயில்வே JE அல்லது மின்வாரிய அரசுப் பணிக்கான தேர்வை எழுத விரும்புகிறேன்",
+                kn: "ಹೌದು, ರೈಲ್ವೆ JE ಅಥವಾ ವಿದ್ಯುತ್ ಮಂಡಳಿ ಸರ್ಕಾರಿ ಪರೀಕ್ಷೆ ಬರೆಯಲು ಇಷ್ಟ",
+                ml: "അതെ, റയിൽവേ RRB JE അല്ലെങ്കിൽ ഇലക്ട്രിസിറ്റി ബോർഡ് പരീക്ഷ എഴുതണം"
+              },
+              points: { direct_jobs: 3 }
+            },
+            {
+              text: {
+                en: "No more exams; I want portfolio-based direct private hiring via modern tools",
+                te: "ఇక పరీక్షలు వద్దు; ప్రాక్టికల్ ప్రాజెక్ట్‌లతో ప్రైవేట్ కంపెనీల్లో నేరుగా చేరాలి",
+                hi: "अब कोई परीक्षा नहीं; प्रैक्टिकल प्रोजेक्ट्स के दम पर सीधे कंपनी में जॉब चाहिए",
+                ta: "தேர்வுகள் வேண்டாம்; ப்ராஜெக்ட் திறனை காட்டி நேரடியாக வேலை பெற விருப்பம்",
+                kn: "ಪರೀಕ್ಷೆಗಳು ಬೇಡ; ಪ್ರಾಜೆಕ್ಟ್‌ಗಳ ಆಧಾರದ ಮೇಲೆ ನೇರ ಉದ್ಯೋಗ ಬೇಕು",
+                ml: "ഇനി പരീക്ഷകളില്ലാതെ സ്വന്തം പ്രോജക്റ്റുകൾ കാണിച്ച് ജോലി നേടണം"
+              },
+              points: { skill_courses: 3 }
+            },
+            {
+              text: {
+                en: "I prefer networking, meeting contractors and executing client orders",
+                te: "కాంట్రాక్టర్లతో మాట్లాడి క్లయింట్ ఆర్డర్లు సాధించడం నాకు ఇష్టం",
+                hi: "मुझे लोगों से संपर्क बनाना और व्यावहारिक काम लेना अधिक पसंद है",
+                ta: "வாடிக்கையாளர்களை சந்தித்து ஒப்பந்த வேலைகளை முடிப்பது பிடிக்கும்",
+                kn: "ಜನರೊಂದಿಗೆ ಸಂಪರ್ಕ ಬೆಳೆಸಿ ವ್ಯವಹಾರ ಮಾಡುವುದು ಇಷ್ಟ",
+                ml: "ആളുകളുമായി സംസാരിച്ച് ബിസിനസ്സും കോൺട്രാക്റ്റുകളും ഏറ്റെടുക്കാൻ ഇഷ്ടം"
+              },
+              points: { self_employment: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Technical Specialization", te: "సాంకేతిక నైపుణ్యం", hi: "तकनीकी कौशल", ta: "தொழில்நுட்ப ஆர்வம்", kn: "ತಾಂತ್ರಿಕ ಪರಿಣತಿ", ml: "സാങ്കേതിക താല്പര്യം" },
+          question: {
+            en: "Which engineering activity did you enjoy the most during your diploma?",
+            te: "డిప్లొమా సమయంలో మీరు ఏ సాంకేతిక పనిని ఎక్కువగా ఇష్టపడ్డారు?",
+            hi: "डिप्लोमा के दौरान आपको किस तकनीकी गतिविधि में सबसे ज्यादा आनंद आया?",
+            ta: "டிப்ளமோவின் போது எந்த தொழில்நுட்பப் பணியை அதிகம் விரும்பினீர்கள்?",
+            kn: "ಡಿಪ್ಲೊಮಾದಲ್ಲಿ ನೀವು ಯಾವ ತಾಂತ್ರಿಕ ಕೆಲಸವನ್ನು ಹೆಚ್ಚು ಇಷ್ಟಪಟ್ಟಿದ್ದೀರಿ?",
+            ml: "ഡിപ്ലോമ പഠനകാലത്ത് ഏത് സാങ്കേതിക പ്രവർത്തനമാണ് കൂടുതൽ ആസ്വദിച്ചത്?"
+          },
+          options: [
+            {
+              text: {
+                en: "Engineering CAD design, circuit simulation, coding or 3D modeling",
+                te: "CAD డిజైనింగ్, సర్క్యూట్ సిమ్యులేషన్, కోడింగ్ లేదా 3D మోడలింగ్",
+                hi: "सीएडी डिजाइनिंग, सर्किट सिमुलेशन, कोडिंग या 3D मॉडलिंग",
+                ta: "CAD டிசைனிங், சர்க்யூட் சிமுலேஷன் அல்லது கோடிங்",
+                kn: "CAD ವಿನ್ಯಾಸ, ಸರ್ಕ್ಯೂಟ್ ಸಿಮ್ಯುಲೇಶನ್ ಅಥವಾ ಕೋಡಿಂಗ್",
+                ml: "CAD ഡിസൈനിങ്, സർക്യൂട്ട് സിമുലേഷൻ അല്ലെങ്കിൽ കോഡിങ്"
+              },
+              points: { skill_courses: 3, lateral_entry: 2 }
+            },
+            {
+              text: {
+                en: "Operating heavy plant machines, wiring installations and maintenance",
+                te: "భారీ యంత్రాలు నడపడం, వైరింగ్ ఇన్‌స్టాలేషన్ మరియు మెయింటెనెన్స్",
+                hi: "मशीनों का संचालन, वायरिंग, उपकरणों की मरम्मत और मेंटेनेंस",
+                ta: "இயந்திரங்களை இயக்குதல், வயரிங் மற்றும் பராமரிப்பு பணிகள்",
+                kn: "ಯಂತ್ರಗಳ ಕಾರ್ಯಾಚರಣೆ, ವೈರಿಂಗ್ ಮತ್ತು ನಿರ್ವಹಣೆ ಕೆಲಸ",
+                ml: "മെഷീനുകൾ പ്രവർത്തിപ്പിക്കൽ, വയറിങ്, സർവീസിങ്"
+              },
+              points: { direct_jobs: 3, self_employment: 2 }
+            },
+            {
+              text: {
+                en: "Engineering mathematics, structural calculations and theory analysis",
+                te: "ఇంజనీరింగ్ గణితం, స్ట్రక్చరల్ లెక్కలు మరియు థియరీ విశ్లేషణ",
+                hi: "इंजीनियरिंग गणित, संरचनात्मक गणना और सैद्धांतिक विश्लेषण",
+                ta: "பொறியியல் கணிதம் மற்றும் கட்டமைப்பு கணக்கீடுகள்",
+                kn: "ಇಂಜಿನಿಯರಿಂಗ್ ಗಣಿತ ಮತ್ತು ಸೈದ್ಧಾಂತಿಕ ವಿಶ್ಲೇಷಣೆ",
+                ml: "എൻജിനീയറിങ് കണക്കുകൾ, തിയറി വിശകലനം"
+              },
+              points: { lateral_entry: 3, higher_studies: 2 }
+            },
+            {
+              text: {
+                en: "Managing workers, procuring raw materials and delivering site work",
+                te: "కార్మికులను నడిపించడం, మెటీరియల్ కొనడం మరియు సైట్ పని పూర్తి చేయడం",
+                hi: "मजदूरों का प्रबंधन, कच्चा माल खरीदना और साइट का काम संभालना",
+                ta: "ஆட்களை வழிநடத்துதல், கட்டுமானப் பொருட்களை வாங்குதல்",
+                kn: "ಕಾರ್ಮಿಕರ ನಿರ್ವಹಣೆ ಮತ್ತು ಸೈಟ್ ಕೆಲಸ ಪೂರ್ಣಗೊಳಿಸುವುದು",
+                ml: "തൊഴിലാളികളെ കൈകാര്യം ചെയ്യൽ, സാധനങ്ങൾ വാങ്ങൽ, സൈറ്റ് വർക്ക്"
+              },
+              points: { self_employment: 3 }
+            }
+          ]
+        },
+        {
+          tag: { en: "Grade & Score", te: "గ్రేడ్ & మార్కులు", hi: "डिप्लोमा अंक", ta: "டிப்ளமோ தரம்", kn: "ಡಿಪ್ಲೊಮಾ ಶ್ರೇಣಿ", ml: "ഡിപ്ലോമ മാർക്ക്" },
+          question: {
+            en: "What was your final percentage or grade in your Diploma?",
+            te: "మీ డిప్లొమాలో మీ తుది శాతం లేదా గ్రేడ్ ఎంత?",
+            hi: "डिप्लोमा में आपका अंतिम प्रतिशत या ग्रेड क्या रहा?",
+            ta: "உங்கள் டிப்ளமோவில் பெற்ற இறுதி மதிப்பெண் அல்லது தரம் என்ன?",
+            kn: "ನಿಮ್ಮ ಡಿಪ್ಲೊಮಾದಲ್ಲಿ ಅಂತಿಮ ಶೇಕಡಾವಾರು ಅಂಕ ಅಥವಾ ಗ್ರೇಡ್ ಎಷ್ಟು?",
+            ml: "ഡിപ്ലോമയ്ക്ക് നിങ്ങൾക്ക് എത്ര ശതമാനം മാർക്ക് അല്ലെങ്കിൽ ഗ്രേഡ് ലഭിച്ചു?"
+          },
+          options: [
+            {
+              text: {
+                en: "Distinction (75%+ or 8+ CGPA) - Eligible for top engineering lateral entry",
+                te: "డిస్టింక్షన్ (75%+ లేదా 8+ CGPA) - టాప్ ఇంజనీరింగ్ కాలేజీల్లో సీటు పొందగలను",
+                hi: "डिस्टिंक्शन (75%+ या 8+ CGPA) - शीर्ष इंजीनियरिंग कॉलेजों में लेटरल एंट्री हेतु उपयुक्त",
+                ta: "சிறந்த தரம் (75%+) - சிறந்த B.Tech கல்லூரிகளில் சேர தகுதியுடையவர்",
+                kn: "ಡಿಸ್ಟಿಂಕ್ಷನ್ (75%+) - ಉನ್ನತ ಬಿ.ಟೆಕ್ ಕಾಲೇಜುಗಳಿಗೆ ಪ್ರವೇಶಕ್ಕೆ ಅರ್ಹ",
+                ml: "ഡിസ്റ്റിങ്ഷൻ (75%+) - മികച്ച ബി.ടെക് കോളേജുകളിൽ പ്രവേശനം നേടാം"
+              },
+              points: { lateral_entry: 3, higher_studies: 2 }
+            },
+            {
+              text: {
+                en: "First class (60% - 75%) - Eligible for B.Tech lateral entry as well as jobs",
+                te: "ఫస్ట్ క్లాస్ (60% - 75%) - B.Tech లేటరల్ ఎంట్రీ మరియు ఉద్యోగాలకు అర్హత ఉంది",
+                hi: "फर्स्ट क्लास (60% - 75%) - बी.टेक लेटरल एंट्री और जॉब्स दोनों के लिए योग्य",
+                ta: "முதல் வகுப்பு (60-75%) - B.Tech மற்றும் வேலைவாய்ப்புகள் இரண்டிற்கும் தகுதி",
+                kn: "ಪ್ರಥಮ ದರ್ಜೆ (60-75%) - ಬಿ.ಟೆಕ್ ಮತ್ತು ಉದ್ಯೋಗ ಎರಡಕ್ಕೂ ಅರ್ಹ",
+                ml: "ഫസ്റ്റ് ക്ലാസ്സ് (60-75%) - ബി.ടെക് പ്രവേശനത്തിനും ജോലികൾക്കും യോഗ്യത"
+              },
+              points: { lateral_entry: 2, direct_jobs: 3, skill_courses: 2 }
+            },
+            {
+              text: {
+                en: "Average marks or backlogs cleared - Looking for smart recovery & skills",
+                te: "సాధారణ మార్కులు - మంచి నైపుణ్యాలతో త్వరగా ఉద్యోగంలో స్థిరపడాలి",
+                hi: "सामान्य अंक या बैकलाग - आधुनिक कौशल सीखकर तुरंत रोजगार में लगना है",
+                ta: "சராசரி மதிப்பெண் - திறன் படிப்புகள் மூலம் விரைவாக வேலை பெற விருப்பம்",
+                kn: "ಸಾಧಾರಣ ಅಂಕಗಳು - ಕೌಶಲ್ಯ ಕೋರ್ಸ್‌ಗಳ ಮೂಲಕ ಬೇಗನೆ ಕೆಲಸ ಪಡೆಯಬೇಕು",
+                ml: "ശരാശരി മാർക്ക് - നല്ല കോഴ്സുകൾ പഠിച്ച് വേഗത്തിൽ ജോലിയിൽ കയറണം"
+              },
+              points: { skill_courses: 3, direct_jobs: 2, self_employment: 2 }
+            },
+            {
+              text: {
+                en: "Want to transition into IT software or start contracting business",
+                te: "సాఫ్ట్‌వేర్ రంగంలోకి మారాలి లేదా కాంట్రాక్టింగ్ వ్యాపారం చేయాలి",
+                hi: "सॉफ्टवेयर क्षेत्र में जाना चाहता हूँ या अपना ठेकेदारी काम करना चाहता हूँ",
+                ta: "ஐடி சாப்ட்வேர் துறைக்கு மாற அல்லது சொந்த தொழில் தொடங்க விருப்பம்",
+                kn: "ಸಾಫ್ಟ್‌ವೇರ್ ಕ್ಷೇತ್ರಕ್ಕೆ ಬದಲಾಗಲು ಅಥವಾ ಸ್ವಂತ ವ್ಯಾಪಾರ ಮಾಡಲು ಇಷ್ಟ",
+                ml: "ഐടി സോഫ്റ്റ്‌വെയറിലേക്ക് മാറാനോ സ്വന്തം ബിസിനസ്സ് ചെയ്യാനോ താല്പര്യം"
+              },
+              points: { skill_courses: 3, self_employment: 3, higher_studies: 2 }
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================
+       4. COURSE DATABASE (Linked with Entrance Exams)
+       ========================================================== */
+    const COURSE_DATABASE = {
+      // 10th Courses
+      mpc: {
+        id: "mpc",
+        level: "10th",
+        title: "Intermediate MPC (Maths, Physics, Chemistry)",
+        subtitle: "Gateway to Engineering, Tech & Defense",
+        entranceExams: "JEE Main, State CETs (EAPCET/KCET), BITSAT, NDA, TSRJC/APRJC.",
+        relevantExamIds: ["aprjc", "jee_main", "nda_exam", "state_cet"],
+        desc: "A 2-year pre-university program focusing on analytical thinking and sciences. It is the fundamental path for B.Tech, Architecture, Merchant Navy, and Data Science.",
+        duration: "2 Years (11th & 12th)",
+        careerOptions: ["Software Developer / AI Engineer", "Mechanical / Civil / Electrical Engineer", "Commercial Pilot / Defence Officer (NDA)", "Data Scientist"],
+        nextSteps: ["Enroll in a junior college or +2 school with MPC stream.", "Strengthen Class 9 & 10 Mathematics fundamentals.", "Start preparing for engineering entrance tests."],
+        proTip: "If you have average marks in 10th Math but love logic and computers, regular daily practice will make MPC very manageable."
+      },
+      bipc: {
+        id: "bipc",
+        level: "10th",
+        title: "Intermediate BiPC (Biology, Physics, Chemistry)",
+        subtitle: "Medical, Healthcare, Pharmacy & Agriculture",
+        entranceExams: "NEET-UG, State Agri/Pharma CETs, ICAR AIEEA, AIIMS Nursing, TSRJC/APRJC.",
+        relevantExamIds: ["aprjc", "neet_ug", "state_cet"],
+        desc: "A 2-year stream for students passionate about biological sciences, healthcare, animals, medicines, and plants. Leads to MBBS, BDS, Nursing, and Biotech.",
+        duration: "2 Years (11th & 12th)",
+        careerOptions: ["Doctor (MBBS / BDS / AYUSH)", "Pharmacist / Pharma Research Scientist", "Biotechnologist / Geneticist", "Agricultural Officer"],
+        nextSteps: ["Join a junior college offering BiPC.", "Focus on NCERT Biology diagrams and conceptual Chemistry.", "Decide between clinical medicine (NEET) or allied sciences."],
+        proTip: "Allied healthcare fields like B.Sc Nursing, Lab Tech, and B.Pharmacy offer 100% placement even with average marks."
+      },
+      mec: {
+        id: "mec",
+        level: "10th",
+        title: "Intermediate MEC (Maths, Economics, Commerce)",
+        subtitle: "Finance, Data, Stock Markets & Business",
+        entranceExams: "CA Foundation, CMA Foundation, IPMAT (IIM Indore/Rohtak), CUET-UG.",
+        relevantExamIds: ["ca_foundation", "cuet_ug"],
+        desc: "Combines mathematical precision with economics and trade. Ideal for students who like numbers and money management without science experiments.",
+        duration: "2 Years (11th & 12th)",
+        careerOptions: ["Chartered Accountant (CA) / Cost Accountant (CMA)", "Investment Banker / Stock Analyst", "Data Analyst / FinTech Specialist", "Business Manager (BBA)"],
+        nextSteps: ["Select a junior college with strong commerce faculty.", "Learn practical stock market and double-entry accounting basics.", "Plan for CA Foundation alongside Inter."],
+        proTip: "MEC qualifies you for prestigious IIM 5-year IPM programs and high-paying Data Analytics degrees."
+      },
+      cec: {
+        id: "cec",
+        level: "10th",
+        title: "Intermediate CEC (Civics, Economics, Commerce)",
+        subtitle: "Commerce, Banking & Entrepreneurship",
+        entranceExams: "CUET-UG, CLAT (Law), CA/CMA Foundation, State University CETs.",
+        relevantExamIds: ["cuet_ug", "clat_law", "ca_foundation"],
+        desc: "A student-friendly stream focusing on trade, business law, government systems, and economics without high-level calculus mathematics.",
+        duration: "2 Years (11th & 12th)",
+        careerOptions: ["Accountant / Tax Consultant", "Corporate Lawyer / Legal Advisor", "Bank Officer (IBPS / SBI)", "Business Entrepreneur / Retail Owner"],
+        nextSteps: ["Enroll in Intermediate CEC.", "Read daily business newspapers (e.g. Mint or Economic Times).", "Target B.Com or 5-Year Integrated Law after 12th."],
+        proTip: "Great for students with average math marks who want a stress-free route into banking, corporate offices, or family business."
+      },
+      hec: {
+        id: "hec",
+        level: "10th",
+        title: "Intermediate HEC (History, Economics, Civics)",
+        subtitle: "Humanities, Law & Civil Services Foundation",
+        entranceExams: "CUET-UG, CLAT (Law), AILET, State University Entrance Exams.",
+        relevantExamIds: ["cuet_ug", "clat_law"],
+        desc: "Focuses on human history, public governance, politics, and social policies. It creates the strongest base for competitive civil service exams.",
+        duration: "2 Years (11th & 12th)",
+        careerOptions: ["Civil Services (IAS, IPS, State Group 1)", "Advocate / Corporate Lawyer", "Journalist / News Editor", "Archaeologist / NGO Policy Maker"],
+        nextSteps: ["Join HEC in a reputed government or private junior college.", "Build daily newspaper reading and essay writing habits.", "Target BA in central universities or 5-year Law."],
+        proTip: "Arts and Humanities are booming in media, corporate public relations, and law firms. Never consider it inferior to science!"
+      },
+      polytechnic: {
+        id: "polytechnic",
+        level: "10th",
+        title: "Polytechnic Diploma (Engineering Trades)",
+        subtitle: "Hands-on Technical Skills & Lateral Entry",
+        entranceExams: "POLYCET (State Polytechnic Common Entrance Test).",
+        relevantExamIds: ["polycet"],
+        desc: "A 3-year practical technical diploma in branches like Mechanical, Civil, Electrical, Electronics, or Computer Engineering. Emphasizes workshops over theory.",
+        duration: "3 Years",
+        careerOptions: ["Junior Engineer (JE) in Govt (Railways, PWD, Electricity)", "Direct 2nd Year B.Tech Entry via ECET", "Shop Floor Supervisor / CAD Draftsman"],
+        nextSteps: ["Appear for State POLYCET exam after 10th board exams.", "Choose a core branch or Computer Engineering based on interest.", "Focus on workshop practicals and laboratory projects."],
+        proTip: "Perfect for students who prefer hands-on learning over textbook memorization. Plus, you can enter 2nd year B.Tech later!"
+      },
+      iti: {
+        id: "iti",
+        level: "10th",
+        title: "ITI (Industrial Training Institute Trades)",
+        subtitle: "Quick Job Trades & Self-Employment",
+        entranceExams: "State ITI Merit Admission (Direct on 10th marks).",
+        relevantExamIds: ["iti_merit"],
+        desc: "Vocational training programs (Electrician, Fitter, Welder, Machinist, COPA) designed to produce skilled technicians who can start earning quickly.",
+        duration: "1 to 2 Years",
+        careerOptions: ["Certified Electrician / Plumber / HVAC Technician", "Railway Assistant Loco Pilot / Technician", "Factory Machine Operator / Welder", "Independent Workshop Owner"],
+        nextSteps: ["Apply for State ITI Admissions online right after 10th results.", "Select NCVT-approved trades for national and overseas recognition.", "Complete a 1-year National Apprenticeship Certificate (NAC)."],
+        proTip: "The most affordable and rapid way to earn for students who have average marks or need early financial independence."
+      },
+
+      // 12th Courses
+      engineering: {
+        id: "engineering",
+        level: "12th",
+        title: "B.Tech / B.E. (Engineering & Technology)",
+        subtitle: "Software, Electronics, AI & Infrastructure",
+        entranceExams: "JEE Main, JEE Advanced, State CETs (EAPCET, KCET, MHT-CET), BITSAT.",
+        relevantExamIds: ["jee_main", "state_cet"],
+        desc: "4-year professional bachelor's degree in streams like Computer Science, AI/Data Science, Electronics, Mechanical, and Civil Engineering.",
+        duration: "4 Years",
+        careerOptions: ["Software Engineer", "Cloud Architect", "Robotics Specialist", "Design Engineer"],
+        nextSteps: ["Shortlist engineering colleges based on your CET/JEE rank.", "Start coding basics (Python/C++) during vacation."],
+        proTip: "Even in tier-3 colleges, mastering GitHub, web development, and problem solving ensures high-paying tech jobs."
+      },
+      medicine: {
+        id: "medicine",
+        level: "12th",
+        title: "MBBS / BDS / AYUSH (Medical Sciences)",
+        subtitle: "Clinical Healthcare & Surgery",
+        entranceExams: "NEET-UG (National Eligibility cum Entrance Test).",
+        relevantExamIds: ["neet_ug"],
+        desc: "The noble path of clinical diagnostics, healthcare, and dental surgery. Demands dedication and perseverance.",
+        duration: "5.5 Years (including 1-year internship)",
+        careerOptions: ["Medical Doctor / Surgeon", "Dentist", "Hospital Administrator", "Medical Officer in Armed Forces"],
+        nextSteps: ["Prepare intensely for NEET-UG with NCERT revision.", "Participate in national and state medical counselling rounds."],
+        proTip: "If MBBS cut-offs are high, BDS, BAMS (Ayurveda), and BHMS are equally respected clinical professions."
+      },
+      pharmacy: {
+        id: "pharmacy",
+        level: "12th",
+        title: "B.Pharmacy / Pharma.D (Pharmaceutical Sciences)",
+        subtitle: "Drug Design, Manufacturing & Pharmacology",
+        entranceExams: "State CETs (EAPCET, KCET, etc.), BITSAT, NEET (select states).",
+        relevantExamIds: ["state_cet", "neet_ug"],
+        desc: "Focuses on medicine formulation, drug discovery, clinical testing, and pharmacology. India has huge global pharma demand.",
+        duration: "4 Years (B.Pharm) / 6 Years (Pharma.D)",
+        careerOptions: ["Drug Safety Associate", "Quality Assurance Chemist", "Licensed Retail/Wholesale Chemist", "Pharma Marketing"],
+        nextSteps: ["Enroll in a Pharmacy Council of India (PCI) approved college.", "Explore clinical research internships during 3rd year."],
+        proTip: "Great alternative for BiPC students with average marks wanting safe career growth without grueling NEET competition."
+      },
+      nursing: {
+        id: "nursing",
+        level: "12th",
+        title: "B.Sc Nursing & Allied Health Sciences",
+        subtitle: "Healthcare Delivery & Global Patient Care",
+        entranceExams: "State Nursing Entrance Tests, AIIMS B.Sc Nursing, NEET-UG (select institutes).",
+        relevantExamIds: ["neet_ug", "state_cet"],
+        desc: "Professional healthcare degree. Indian nursing graduates have huge demand with top salaries in India, the UK, the Middle East, and USA.",
+        duration: "4 Years",
+        careerOptions: ["Staff Nurse in Multi-specialty Hospitals", "Military Nursing Services (MNS)", "Overseas Registered Nurse (NCLEX)", "Clinical Specialist"],
+        nextSteps: ["Apply to Indian Nursing Council recognized institutes.", "Prepare for English tests (IELTS/OET) for high-paying foreign jobs."],
+        proTip: "Near 100% placement rate. Almost every genuine nursing graduate receives quick job offers."
+      },
+      agriculture: {
+        id: "agriculture",
+        level: "12th",
+        title: "B.Sc (Hons) Agriculture / Horticulture",
+        subtitle: "Agritech, Food Processing & Rural Economy",
+        entranceExams: "ICAR AIEEA, State Agriculture CETs (EAPCET Agri, KCET Agri).",
+        relevantExamIds: ["state_cet"],
+        desc: "Modern farming science, seed technology, soil sciences, and agribusiness management. High eligibility for government bank officer posts.",
+        duration: "4 Years",
+        careerOptions: ["Agricultural Field Officer (IBPS AFO)", "Agri-Tech Startup Founder", "Seed Quality Controller", "Farm Manager"],
+        nextSteps: ["Target ICAR-accredited state agriculture universities.", "Build knowledge in organic farming and smart drone agriculture."],
+        proTip: "Very peaceful, nature-connected field with strong government job reservations and low corporate burnout."
+      },
+      bsc: {
+        id: "bsc",
+        level: "12th",
+        title: "B.Sc (Computer Science / Data Science / Pure Sciences)",
+        subtitle: "Applied Science, IT & Research",
+        entranceExams: "CUET-UG, State Degree Online Services (DOST), Merit.",
+        relevantExamIds: ["cuet_ug"],
+        desc: "Cost-effective, versatile degree. Programs in IT, AI, and Electronics let you enter the software industry faster and cheaper than B.Tech.",
+        duration: "3 to 4 Years",
+        careerOptions: ["Software Associate / Web Developer", "Data Analyst", "Lab Chemist", "Higher Studies (M.Sc / MCA)"],
+        nextSteps: ["Choose modern combinations like CS, Statistics, Mathematics.", "Complete parallel cloud and programming certifications."],
+        proTip: "Much lower tuition fees than B.Tech. You can write MCA entrance (NIMCET) or join IT MNCs directly through campus drives."
+      },
+      bcom: {
+        id: "bcom",
+        level: "12th",
+        title: "B.Com (General, Computers, Tax & FinTech)",
+        subtitle: "Corporate Accounting & Finance",
+        entranceExams: "CUET-UG, University Merit Admissions.",
+        relevantExamIds: ["cuet_ug"],
+        desc: "The backbone of financial management. Covers accounting principles, auditing, corporate taxation, GST, and business management.",
+        duration: "3 Years",
+        careerOptions: ["Junior Accountant / Tax Auditor", "Financial Analyst", "Banking Operations Executive", "GST Practitioner"],
+        nextSteps: ["Register for B.Com Computers or B.Com Honors.", "Learn Tally Prime, Advanced MS Excel, and GST portal filings."],
+        proTip: "Pair your B.Com degree with practical Tally and Excel skills to start earning an independent salary within 3 years."
+      },
+      ba: {
+        id: "ba",
+        level: "12th",
+        title: "BA (Economics, Psychology, Journalism & Public Admin)",
+        subtitle: "Social Sciences, Media & Human Behavior",
+        entranceExams: "CUET-UG, Central & State University Merit.",
+        relevantExamIds: ["cuet_ug"],
+        desc: "Ideal for creative, expressive minds interested in human societies, mental health, journalism, public policy, and administrative leadership.",
+        duration: "3 Years",
+        careerOptions: ["Content Writer / Journalist", "Clinical Psychologist / Counselor", "Public Relations Executive", "Civil Services Aspirant"],
+        nextSteps: ["Select top reputed colleges with active student debate societies.", "Develop a portfolio of published articles or podcasts."],
+        proTip: "Provides maximum free time and flexibility if you want to prepare seriously for UPSC Civil Services or state PSC exams."
+      },
+      law: {
+        id: "law",
+        level: "12th",
+        title: "5-Year Integrated Law (BA LLB / BBA LLB)",
+        subtitle: "Corporate Law, Litigation & Judiciary",
+        entranceExams: "CLAT, AILET, SLAT, State Law CETs (LAWCET).",
+        relevantExamIds: ["clat_law"],
+        desc: "Direct path to become a certified advocate right after 12th. Covers corporate contracts, constitutional law, intellectual property, and criminal justice.",
+        duration: "5 Years",
+        careerOptions: ["Corporate Legal Counsel", "Litigation Advocate in High Courts", "Civil Judge (Judicial Services)", "Legal Compliance Officer"],
+        nextSteps: ["Prepare for CLAT focusing on English comprehension and legal reasoning.", "Participate in moot court competitions."],
+        proTip: "Corporate law firms in Mumbai, Bengaluru, and Delhi offer starting packages comparable to top software engineering graduates."
+      },
+      cacs: {
+        id: "cacs",
+        level: "12th",
+        title: "CA (Chartered Accountancy) / CMA / CS",
+        subtitle: "Elite Professional Finance & Corporate Governance",
+        entranceExams: "CA Foundation / CSEET / CMA Foundation.",
+        relevantExamIds: ["ca_foundation"],
+        desc: "Prestigious certifications awarded by ICAI, ICMAI, and ICSI. Known for high industry respect, zero mandatory college attendance, and self-paced study.",
+        duration: "4 to 5 Years (including articleship)",
+        careerOptions: ["Chartered Accountant (Auditor & Tax Strategist)", "Chief Financial Officer (CFO)", "Company Secretary (CS)", "Cost & Management Auditor"],
+        nextSteps: ["Register with ICAI for CA Foundation immediately after 12th.", "Join a reputed coaching institute or online study batch."],
+        proTip: "Extremely affordable course fees with high prestige, but requires rigorous personal discipline and persistence."
+      },
+      design: {
+        id: "design",
+        level: "12th",
+        title: "B.Des (Design, Fashion, Animation & UI/UX)",
+        subtitle: "Visual Arts, Creative Products & Digital Experience",
+        entranceExams: "NID DAT, UCEED (IITs), NIFT Entrance Exam, SEED.",
+        relevantExamIds: ["cuet_ug"],
+        desc: "For students with visual imagination, sketching talent, or interest in how apps and consumer products are designed. Encompasses UI/UX, game design, and fashion.",
+        duration: "4 Years",
+        careerOptions: ["UI/UX Product Designer", "Animation & Game Asset Artist", "Fashion / Textile Designer", "Industrial Product Designer"],
+        nextSteps: ["Build a creative design portfolio of sketches and creative concepts.", "Practice creative thinking and spatial reasoning tests."],
+        proTip: "UI/UX Designers in tech companies frequently earn higher salaries than routine programmers without needing math!"
+      },
+      hotel_mgmt: {
+        id: "hotel_mgmt",
+        level: "12th",
+        title: "BHM (Bachelor of Hotel Management & Hospitality)",
+        subtitle: "Global Tourism, Culinary Arts & Luxury Services",
+        entranceExams: "NCHMCT JEE, State Hospitality Tests.",
+        relevantExamIds: ["cuet_ug"],
+        desc: "Focuses on food production, luxury hotel operations, guest relations, event planning, and international aviation cabin crew services.",
+        duration: "3 to 4 Years",
+        careerOptions: ["Executive Chef / Culinary Artist", "Five-Star Hotel Operations Manager", "Airline Cabin Crew / Ground Staff", "Cruise Liner Hospitality Executive"],
+        nextSteps: ["Appear for NCHMCT JEE for admission into Central IHMs.", "Work on polite communication and grooming skills."],
+        proTip: "Huge opportunities to travel the world on international cruise liners or five-star chains in Dubai, Singapore, and Europe."
+      },
+      defence: {
+        id: "defence",
+        level: "12th",
+        title: "National Defence Academy (NDA) & Armed Forces",
+        subtitle: "Army, Navy & Air Force Commissioned Officers",
+        entranceExams: "UPSC NDA & NA Exam (conducted twice a year) followed by SSB Interview.",
+        relevantExamIds: ["nda_exam"],
+        desc: "Prestigious leadership career serving the motherland as a commissioned military officer. Offers unmatched respect, adventurous lifestyle, and full state scholarship.",
+        duration: "3 Years NDA + 1 Year IMA/AFA/INA",
+        careerOptions: ["Lieutenant (Indian Army)", "Sub-Lieutenant (Indian Navy)", "Flying Officer (Indian Air Force)"],
+        nextSteps: ["Check physical and medical standards on UPSC website.", "Prepare for UPSC written exam (Mathematics + General Ability)."],
+        proTip: "Open to 12th students (MPC for Air Force/Navy; any stream for Army). Focus equally on physical fitness and positive communication."
+      },
+      teaching: {
+        id: "teaching",
+        level: "12th",
+        title: "Integrated Teacher Education (ITEP B.Ed / D.El.Ed)",
+        subtitle: "Primary, Secondary & Higher Education",
+        entranceExams: "NCET (National Common Entrance Test for ITEP), State D.El.Ed CET.",
+        relevantExamIds: ["cuet_ug"],
+        desc: "Structured programs to train dedicated teachers. The modern 4-year integrated B.Ed prepares candidates for CBSE, Navodaya, and state government schools.",
+        duration: "2 to 4 Years",
+        careerOptions: ["Primary School Teacher (PRT)", "Trained Graduate Teacher (TGT)", "Online Educator / EdTech Instructor"],
+        nextSteps: ["Apply for NCET for admissions into Central/State Universities.", "Volunteer to teach younger students to build public speaking confidence."],
+        proTip: "One of the most family-friendly careers in India offering fixed work hours, respectful status, and school holidays."
+      },
+      govt_prep: {
+        id: "govt_prep",
+        level: "12th",
+        title: "Government Exam Direct Pathways",
+        subtitle: "SSC CHSL, Railways, Police & Defence Forces",
+        entranceExams: "SSC CHSL, RRB NTPC (Undergrad), State Police, Agniveer.",
+        relevantExamIds: ["nda_exam"],
+        desc: "Direct employment right after 10+2 without needing a 4-year college degree first. Excellent for students needing early financial stability.",
+        duration: "Direct Recruitment Exams",
+        careerOptions: ["Data Entry Operator (DEO) / Postal Assistant", "Railway Station Ticket Clerk", "Police Constable", "Agniveer Soldier"],
+        nextSteps: ["Enroll in an open/distance degree alongside exam prep.", "Practice daily Quantitative Aptitude, Reasoning, and Current Affairs."],
+        proTip: "Do not stop your graduation! Enroll in a distance/open university while working so you stay eligible for future promotions."
+      },
+
+      // Diploma Courses
+      lateral_entry: {
+        id: "lateral_entry",
+        level: "diploma",
+        title: "B.Tech Lateral Entry (Direct 2nd Year)",
+        subtitle: "Engineering Degree Completion",
+        entranceExams: "ECET (Engineering Common Entrance Test), LEET (State Lateral Entry).",
+        relevantExamIds: ["ecet_leet"],
+        desc: "Allows diploma holders to join directly into the 3rd semester (2nd year) of B.Tech. You skip 1st-year general physics/chemistry and jump straight into core branch engineering.",
+        duration: "3 Years",
+        careerOptions: ["Core Design Engineer", "Senior Software Developer", "R&D Project Engineer", "Eligible for GATE & PSU Executive exams"],
+        nextSteps: ["Start preparing for your state ECET / LEET syllabus early.", "Revise core diploma engineering subjects and Engineering Mathematics."],
+        proTip: "Diploma students often perform better than regular Inter students in engineering practicals and final-year project work!"
+      },
+      direct_jobs: {
+        id: "direct_jobs",
+        level: "diploma",
+        title: "Direct Technical Jobs (Junior Engineer & PSU)",
+        subtitle: "Industry Supervisor, Railways & Govt JE",
+        entranceExams: "RRB JE, SSC JE, State Power Generation/Discom JE.",
+        relevantExamIds: ["rrb_je"],
+        desc: "Direct technical recruitment into government departments (Railways, Electricity Boards, PWD) and private manufacturing/construction firms seeking diploma technicians.",
+        duration: "Immediate Placement",
+        careerOptions: ["Railway Junior Engineer", "State Electricity Board Sub-Engineer", "Plant Production Supervisor", "Quality Assurance Technician"],
+        nextSteps: ["Register on National Apprenticeship Promotion Scheme (NAPS) portal.", "Prepare specifically for non-technical reasoning and technical MCQ papers."],
+        proTip: "Government Junior Engineer posts offer a gazetted rank, government quarters, and lifelong stability directly with a diploma."
+      },
+      higher_studies: {
+        id: "higher_studies",
+        level: "diploma",
+        title: "Higher Studies & Work-Integrated Degrees",
+        subtitle: "B.Sc, AMIE, or IIT Online BS Degrees",
+        entranceExams: "Direct admission / IIT Madras BS Qualifier Test / AMIE exams.",
+        relevantExamIds: ["ecet_leet"],
+        desc: "For students who want to work full-time while earning a recognized university bachelor's degree through work-integrated or flexible learning programs.",
+        duration: "3 to 4 Years (Flexible)",
+        careerOptions: ["Corporate Manager", "Systems Specialist", "Techno-Commercial Manager", "Eligible for MBA (CAT) & Civil Services"],
+        nextSteps: ["Explore programs like IIT Madras BS in Data Science or BITS Pilani WILP.", "Verify if your employer sponsors higher education fees."],
+        proTip: "You can earn money from your day job while earning an IIT or BITS degree in the evenings!"
+      },
+      skill_courses: {
+        id: "skill_courses",
+        level: "diploma",
+        title: "Advanced Skill Certification Courses",
+        subtitle: "CAD/CAM, PLC/SCADA, Full-Stack & EV Tech",
+        entranceExams: "Direct enrollment in certified training centers (MSME, NSDC, CDAC).",
+        relevantExamIds: ["rrb_je"],
+        desc: "Intensive 3 to 6-month hands-on industry certifications in modern technologies that traditional colleges do not teach in detail.",
+        duration: "3 to 6 Months",
+        careerOptions: ["Automation & PLC Engineer", "Full-Stack Web/App Developer", "BIM & Revit Architectural Modeler", "EV Battery Technician"],
+        nextSteps: ["Visit your nearest Central Government MSME Technology Center.", "Build 2 to 3 real-world portfolio projects."],
+        proTip: "A 6-month specialized automation or CAD certification can get you hired faster than candidates with plain theory degrees."
+      },
+      self_employment: {
+        id: "self_employment",
+        level: "diploma",
+        title: "Self-Employment & Technical Contracting",
+        subtitle: "Entrepreneurship & Service Agency",
+        entranceExams: "Apply for 'A-Grade' or 'B-Grade' Electrical / Civil Contractor License.",
+        relevantExamIds: ["rrb_je"],
+        desc: "Starting your own electrical contracting firm, solar installation company, CNC machine workshop, interior planning studio, or HVAC maintenance agency.",
+        duration: "Self-paced",
+        careerOptions: ["Government Licensed Contractor", "Solar Energy Setup Partner", "Machining Workshop Owner", "Computer & Network Solutions Provider"],
+        nextSteps: ["Work for 1 year under an experienced contractor to understand billing.", "Apply for government startup capital loans under PMEGP or MUDRA schemes."],
+        proTip: "India's infrastructure boom needs thousands of young contractors. You can earn far more than salaried employees while creating jobs."
+      }
+    };
+
+    /* ==========================================================
+       5. APPLICATION STATE & LOGIC
+       ========================================================== */
+    let currentLang = "en";
+    let selectedQuizLevel = "10th";
+    let currentQuestionIdx = 0;
+    let userCourseScores = {};
+    let isSpeaking = false;
+    let previousScreenBeforeExams = "screen-home";
+    window.lastOpenedCourseId = null;
+
+    // Language Codes for Web Speech Synthesis
+    const SPEECH_LANG_CODES = {
+      en: "en-IN",
+      te: "te-IN",
+      hi: "hi-IN",
+      ta: "ta-IN",
+      kn: "kn-IN",
+      ml: "ml-IN"
+    };
+
+    function setLanguage(langCode) {
+      if (!UI_TRANSLATIONS[langCode]) return;
+      currentLang = langCode;
+
+      // Stop any active speech
+      stopSpeech();
+
+      // Update button active state
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.innerText.includes(
+          langCode === "en" ? "English" :
+          langCode === "te" ? "తెలుగు" :
+          langCode === "hi" ? "हिंदी" :
+          langCode === "ta" ? "தமிழ்" :
+          langCode === "kn" ? "ಕನ್ನಡ" : "മലയാളം"
+        ));
+      });
+
+      // Update UI Text
+      const t = UI_TRANSLATIONS[currentLang];
+      document.getElementById("ui-app-title").innerHTML = t.appTitle;
+      document.getElementById("ui-app-subtitle").innerText = t.appSubtitle;
+      document.getElementById("ui-home-heading").innerText = t.homeHeading;
+      document.getElementById("ui-home-subheading").innerText = t.homeSubheading;
+      document.getElementById("ui-level10-title").innerText = t.level10Title;
+      document.getElementById("ui-level10-desc").innerText = t.level10Desc;
+      document.getElementById("ui-level12-title").innerText = t.level12Title;
+      document.getElementById("ui-level12-desc").innerText = t.level12Desc;
+      document.getElementById("ui-leveldip-title").innerText = t.levelDipTitle;
+      document.getElementById("ui-leveldip-desc").innerText = t.levelDipDesc;
+      document.getElementById("ui-explore-exams-prompt").innerText = t.explorePrompt;
+      document.getElementById("ui-btn-all-exams").innerText = t.btnAllExams;
+      document.querySelectorAll(".ui-back-home").forEach(el => el.innerText = t.backHome);
+      document.querySelectorAll(".ui-home-short").forEach(el => el.innerText = t.homeShort);
+      document.getElementById("start-screen-title").innerText = t.startQuizBadge;
+      document.getElementById("start-screen-desc").innerText = t.startQuizDesc;
+      document.getElementById("ui-feat-quick").innerHTML = t.featQuick;
+      document.getElementById("ui-feat-voice").innerHTML = t.featVoice;
+      document.getElementById("ui-feat-exams").innerHTML = t.featExams;
+      document.getElementById("ui-btn-begin-quiz").innerText = t.btnStartQuiz;
+      document.getElementById("ui-voice-label").innerText = t.voiceLabel;
+      document.getElementById("ui-voice-btn-text").innerText = t.readAloud;
+      document.getElementById("ui-results-title").innerText = t.resultsTitle;
+      document.getElementById("ui-results-subtitle").innerText = t.resultsSubtitle;
+      document.getElementById("ui-btn-see-all-exams").innerText = t.checkAllExams;
+      document.getElementById("ui-retake-btn").innerText = t.retakeQuiz;
+      document.getElementById("ui-change-level-btn").innerText = t.changeLevel;
+      document.getElementById("ui-back-results").innerText = t.backResults;
+      document.getElementById("ui-btn-back-matches").innerText = t.backMatches;
+      document.getElementById("ui-sec-what").innerText = t.secWhat;
+      document.getElementById("ui-sec-duration").innerText = t.secDuration;
+      document.getElementById("ui-sec-exams").innerText = t.secExams;
+      document.getElementById("ui-sec-jobs").innerText = t.secJobs;
+      document.getElementById("ui-sec-steps").innerText = t.secSteps;
+      document.getElementById("ui-sec-tip").innerText = t.secTip;
+      document.getElementById("ui-exams-hub-title").innerText = t.examsHubTitle;
+      document.getElementById("ui-exams-hub-subtitle").innerText = t.examsHubSubtitle;
+      document.getElementById("filter-btn-all").innerText = t.filterAll;
+      document.getElementById("filter-btn-10th").innerText = t.filter10th;
+      document.getElementById("filter-btn-12th").innerText = t.filter12th;
+      document.getElementById("filter-btn-dip").innerText = t.filterDip;
+      document.getElementById("ui-back-from-exams").innerText = t.backFromExams;
+      document.getElementById("ui-disclaimer").innerHTML = t.disclaimer;
+
+      // Re-render active screen content
+      if (document.getElementById("screen-quiz").classList.contains("active")) {
+        renderCurrentQuestion();
+      } else if (document.getElementById("screen-results").classList.contains("active")) {
+        calculateAndDisplayResults();
+      } else if (document.getElementById("screen-exams-hub").classList.contains("active")) {
+        renderExamsList("all");
+      } else if (document.getElementById("screen-course-details").classList.contains("active") && window.lastOpenedCourseId) {
+        openCourseDetails(window.lastOpenedCourseId);
+      }
+    }
+
+    function getLoc(field) {
+      if (!field) return "";
+      if (typeof field === "string") return field;
+      return field[currentLang] || field["en"] || "";
+    }
+
+    function goToScreen(screenId) {
+      stopSpeech();
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function confirmGoHome() {
+      const t = UI_TRANSLATIONS[currentLang];
+      if (confirm(t.confirmHome)) {
+        goToScreen("screen-home");
+      }
+    }
+
+    /* Start Quiz Screen Entry */
+    function openStartQuizScreen(levelKey) {
+      selectedQuizLevel = levelKey;
+      const icons = { "10th": "🎒", "12th": "🎓", "diploma": "⚙️" };
+      const titles = {
+        "10th": UI_TRANSLATIONS[currentLang].level10Title,
+        "12th": UI_TRANSLATIONS[currentLang].level12Title,
+        "diploma": UI_TRANSLATIONS[currentLang].levelDipTitle
+      };
+
+      document.getElementById("start-screen-icon").innerText = icons[levelKey] || "🎯";
+      document.getElementById("start-screen-title").innerText = titles[levelKey] + " - " + UI_TRANSLATIONS[currentLang].startQuizBadge;
+      goToScreen("screen-start-quiz");
+    }
+
+    function beginQuizNow() {
+      currentQuestionIdx = 0;
+      userCourseScores = {};
+
+      Object.keys(COURSE_DATABASE).forEach(cKey => {
+        if (COURSE_DATABASE[cKey].level === selectedQuizLevel) {
+          userCourseScores[cKey] = 0;
+        }
+      });
+
+      const t = UI_TRANSLATIONS[currentLang];
+      const tagLabels = {
+        "10th": t.levelTag10,
+        "12th": t.levelTag12,
+        "diploma": t.levelTagDip
+      };
+      document.getElementById("quiz-level-indicator").innerText = tagLabels[selectedQuizLevel] || "Quiz";
+
+      renderCurrentQuestion();
+      goToScreen("screen-quiz");
+    }
+
+    /* Render Quiz Question */
+    function renderCurrentQuestion() {
+      stopSpeech();
+      const questions = QUIZ_QUESTIONS[selectedQuizLevel];
+      const total = questions.length;
+      const q = questions[currentQuestionIdx];
+      const qNum = currentQuestionIdx + 1;
+      const pct = Math.round((qNum / total) * 100);
+
+      const t = UI_TRANSLATIONS[currentLang];
+      document.getElementById("progress-question-count").innerText = `${t.question} ${qNum} ${t.of} ${total}`;
+      document.getElementById("progress-percentage").innerText = `${pct}% ${t.completed}`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      document.getElementById("quiz-question-tag").innerText = getLoc(q.tag);
+      document.getElementById("quiz-question-text").innerText = getLoc(q.question);
+
+      const optionsBox = document.getElementById("quiz-options-container");
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-circle"></span>
+          <span>${getLoc(opt.text)}</span>
+        `;
+        btn.onclick = () => handleAnswerOption(opt);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleAnswerOption(opt) {
+      stopSpeech();
+      if (opt.points) {
+        Object.keys(opt.points).forEach(cId => {
+          if (userCourseScores[cId] !== undefined) {
+            userCourseScores[cId] += opt.points[cId];
+          } else {
+            userCourseScores[cId] = opt.points[cId];
+          }
+        });
+      }
+
+      const total = QUIZ_QUESTIONS[selectedQuizLevel].length;
+      if (currentQuestionIdx < total - 1) {
+        currentQuestionIdx++;
+        renderCurrentQuestion();
+      } else {
+        calculateAndDisplayResults();
+      }
+    }
+
+    function retakeCurrentQuiz() {
+      openStartQuizScreen(selectedQuizLevel);
+    }
+
+    /* Web Speech API: Text-to-Speech */
+    function toggleVoiceQuestion() {
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+
+      if (!('speechSynthesis' in window)) {
+        alert("Sorry, your browser does not support Voice Audio (Speech Synthesis).");
+        return;
+      }
+
+      const q = QUIZ_QUESTIONS[selectedQuizLevel][currentQuestionIdx];
+      const qText = getLoc(q.question);
+      let speakText = qText + ". ";
+      q.options.forEach((opt, i) => {
+        speakText += `Option ${i + 1}: ${getLoc(opt.text)}. `;
+      });
+
+      const utterance = new SpeechSynthesisUtterance(speakText);
+      const targetLangCode = SPEECH_LANG_CODES[currentLang] || "en-IN";
+      utterance.lang = targetLangCode;
+      utterance.rate = 0.92; // Clear, easy to understand rate
+
+      // Check available voices
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.startsWith(currentLang) || v.lang === targetLangCode);
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        const btn = document.getElementById("btn-voice-toggle");
+        btn.classList.add("speaking");
+        document.getElementById("voice-icon").innerText = "⏹️";
+        document.getElementById("ui-voice-btn-text").innerText = UI_TRANSLATIONS[currentLang].stopAudio;
+      };
+
+      utterance.onend = utterance.onerror = () => {
+        stopSpeech();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const btn = document.getElementById("btn-voice-toggle");
+      if (btn) {
+        btn.classList.remove("speaking");
+        document.getElementById("voice-icon").innerText = "🔊";
+        document.getElementById("ui-voice-btn-text").innerText = UI_TRANSLATIONS[currentLang].readAloud;
+      }
+    }
+
+    /* Results Calculation & Display */
+    function calculateAndDisplayResults() {
+      const levelCourses = Object.keys(COURSE_DATABASE)
+        .filter(k => COURSE_DATABASE[k].level === selectedQuizLevel)
+        .map(k => ({
+          id: k,
+          data: COURSE_DATABASE[k],
+          score: userCourseScores[k] || 0
+        }));
+
+      levelCourses.sort((a, b) => b.score - a.score);
+      const top3 = levelCourses.slice(0, 3);
+      const maxScore = top3[0].score > 0 ? top3[0].score : 1;
+
+      const t = UI_TRANSLATIONS[currentLang];
+      const ranks = [t.rankBest, t.rankStrong, t.rankAlternative];
+      const basePct = [94, 85, 76];
+
+      const container = document.getElementById("results-cards-container");
+      container.innerHTML = "";
+
+      top3.forEach((item, idx) => {
+        const course = item.data;
+        const ratio = item.score / maxScore;
+        const matchPct = Math.min(98, Math.max(68, Math.round(basePct[idx] * (0.85 + 0.15 * ratio))));
+
+        const card = document.createElement("div");
+        card.className = `result-card ${idx === 0 ? "top-rank" : ""}`;
+        card.innerHTML = `
+          <div class="rank-badge ${idx === 0 ? "gold" : ""}">${ranks[idx]}</div>
+          <div class="result-title">${course.title}</div>
+          <div class="result-subtitle">${course.subtitle}</div>
+
+          <div class="match-bar-container">
+            <div class="match-label-row">
+              <span>${t.matchRating}</span>
+              <span style="color: #059669; font-weight: 700;">${matchPct}% Match</span>
+            </div>
+            <div class="match-bar-bg">
+              <div class="match-bar-value" style="width: ${matchPct}%;"></div>
+            </div>
+          </div>
+
+          <div class="match-reasons">${t.whyMatches}</div>
+
+          <div class="result-exam-highlight">
+            📝 <strong>${t.secExams}:</strong> ${course.entranceExams}
+          </div>
+
+          <div class="mini-roadmap">
+            <span>${t.roadmap}</span>
+            <span>10th/12th</span> ➔ <span>${course.title.split("(")[0].trim()}</span> ➔ <span>Industry Job</span>
+          </div>
+
+          <button class="btn-view-details" onclick="openCourseDetails('${course.id}')">
+            ${t.viewDetails}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+
+      goToScreen("screen-results");
+    }
+
+    /* Course Details Screen */
+    function openCourseDetails(courseId) {
+      window.lastOpenedCourseId = courseId;
+      const course = COURSE_DATABASE[courseId];
+      if (!course) return;
+
+      document.getElementById("detail-course-title").innerText = course.title;
+      document.getElementById("detail-course-subtitle").innerText = course.subtitle;
+      document.getElementById("detail-course-desc").innerText = course.desc;
+      document.getElementById("detail-course-duration").innerText = course.duration;
+      document.getElementById("detail-course-exams").innerText = course.entranceExams;
+
+      const jobsBox = document.getElementById("detail-course-jobs");
+      jobsBox.innerHTML = "";
+      course.careerOptions.forEach(j => {
+        const li = document.createElement("li");
+        li.innerText = j;
+        jobsBox.appendChild(li);
+      });
+
+      const stepsBox = document.getElementById("detail-course-next-steps");
+      stepsBox.innerHTML = "";
+      course.nextSteps.forEach(s => {
+        const li = document.createElement("li");
+        li.innerText = s;
+        stepsBox.appendChild(li);
+      });
+
+      document.getElementById("detail-course-protip").innerHTML = `💡 <strong>${UI_TRANSLATIONS[currentLang].secTip}</strong> ${course.proTip}`;
+
+      goToScreen("screen-course-details");
+    }
+
+    /* Entrance Exams Hub */
+    function openExamsHub(filterLevel = "all") {
+      previousScreenBeforeExams = document.querySelector(".screen.active")?.id || "screen-home";
+      renderExamsList(filterLevel);
+      goToScreen("screen-exams-hub");
+    }
+
+    function goBackFromExams() {
+      goToScreen(previousScreenBeforeExams || "screen-home");
+    }
+
+    function filterExams(lvl) {
+      document.querySelectorAll(".exam-filter-btn").forEach(btn => btn.classList.remove("active"));
+      if (lvl === "all") document.getElementById("filter-btn-all").classList.add("active");
+      if (lvl === "10th") document.getElementById("filter-btn-10th").classList.add("active");
+      if (lvl === "12th") document.getElementById("filter-btn-12th").classList.add("active");
+      if (lvl === "diploma") document.getElementById("filter-btn-dip").classList.add("active");
+      renderExamsList(lvl);
+    }
+
+    function renderExamsList(lvl) {
+      const box = document.getElementById("exams-list-container");
+      box.innerHTML = "";
+
+      const filtered = lvl === "all" ? ENTRANCE_EXAMS_DATABASE : ENTRANCE_EXAMS_DATABASE.filter(e => e.level === lvl);
+
+      filtered.forEach(exam => {
+        const card = document.createElement("div");
+        card.className = "exam-card";
+        card.innerHTML = `
+          <div class="exam-title-row">
+            <span class="exam-name">${exam.name}</span>
+            <span class="exam-level-tag">${exam.level.toUpperCase()}</span>
+          </div>
+          <p class="exam-desc">${getLoc(exam.desc)}</p>
+          <div class="exam-meta-grid">
+            <div><strong>🎓 For:</strong> ${exam.forCourses[0]}</div>
+            <div><strong>📋 Eligibility:</strong> ${exam.eligibility}</div>
+            <div><strong>📝 Pattern:</strong> ${exam.pattern}</div>
+            <div><strong>📅 Timeline:</strong> ${exam.timeline}</div>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    // Pre-warm Speech Synthesis voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+  </script>
+</body>
+</html>
